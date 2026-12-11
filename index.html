@@ -1,0 +1,1934 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MISSION: PROBABILITY – Petualangan Menaklukkan Dunia Peluang</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- KaTeX CDN untuk render rumus matematika yang tajam & bersih -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        space: {
+                            950: '#060B19',
+                            900: '#0B132B',
+                            800: '#1C2541',
+                            700: '#2A365C',
+                        },
+                        cyber: {
+                            cyan: '#00F5D4',
+                            blue: '#3A86FF',
+                            gold: '#FFB703',
+                            emerald: '#10B981',
+                            rose: '#F43F5E',
+                            purple: '#8B5CF6'
+                        }
+                    },
+                    animation: {
+                        'float': 'float 4s ease-in-out infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'fade-in': 'fadeIn 0.35s ease-out forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(8px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #060B19;
+            color: #F8FAFC;
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(58, 134, 255, 0.14) 0%, transparent 40%),
+                radial-gradient(circle at 85% 75%, rgba(0, 245, 212, 0.10) 0%, transparent 45%),
+                linear-gradient(to bottom, #060B19, #0B132B);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Latar grid halus bertema ekspedisi ruang & analitik */
+        .bg-grid-pattern {
+            background-size: 36px 36px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+
+        .glass-card {
+            background: rgba(28, 37, 65, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+        }
+
+        .glass-panel {
+            background: rgba(11, 19, 43, 0.78);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(58, 134, 255, 0.22);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3A86FF 0%, #00B4D8 100%);
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 15px rgba(58, 134, 255, 0.35);
+        }
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 22px rgba(0, 245, 212, 0.4);
+        }
+        .btn-primary:active:not(:disabled) {
+            transform: translateY(0);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #FFB703 0%, #FB8500 100%);
+            color: #060B19;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 15px rgba(255, 183, 3, 0.35);
+        }
+        .btn-gold:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 22px rgba(255, 183, 3, 0.5);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B132B;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2A365C;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3A86FF;
+        }
+
+        /* Styling khusus KaTeX agar menyatu dengan tema gelap */
+        .katex {
+            font-size: 1.08em;
+            color: #E2E8F0;
+        }
+        .formula-box .katex {
+            color: #00F5D4;
+            font-size: 1.18em;
+        }
+
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #0f172a !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .glass-card, .glass-panel {
+                background: #f8fafc !important;
+                border: 1px solid #cbd5e1 !important;
+                box-shadow: none !important;
+                color: #0f172a !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-grid-pattern antialiased selection:bg-cyber-cyan selection:text-space-950">
+
+    <!-- Toast / Notifikasi Non-Blocking (Pengganti alert) -->
+    <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+    <!-- Header Navigasi Atas (Muncul setelah mulai misi) -->
+    <header id="app-header" class="hidden sticky top-0 z-40 glass-panel border-b border-white/10 no-print">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="navigateTo('menu')">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyber-blue to-cyber-cyan flex items-center justify-center text-space-950 font-extrabold text-lg shadow-lg">
+                    P(A)
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-sm sm:text-base tracking-wide text-white leading-tight">
+                        MISSION: <span class="text-cyber-cyan">PROBABILITY</span>
+                    </h1>
+                    <p class="text-xs text-slate-400">Agen: <span id="header-player-name" class="text-cyber-gold font-semibold">Agen Peluang</span></p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-4">
+                <div class="hidden sm:flex items-center gap-2 bg-space-900/90 px-3 py-1.5 rounded-xl border border-white/10">
+                    <span class="text-xs text-slate-400">Total Poin Misi:</span>
+                    <span id="header-total-score" class="font-mono font-bold text-cyber-gold text-sm">0</span>
+                </div>
+                <button onclick="navigateTo('menu')" class="px-3.5 py-2 rounded-xl bg-space-800 hover:bg-space-700 text-xs sm:text-sm font-semibold text-slate-200 border border-white/10 transition flex items-center gap-1.5">
+                    <span>🧭</span> Menu Utama
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Kontainer Utama SPA -->
+    <main id="app-main" class="max-w-6xl mx-auto px-4 py-6 sm:py-10">
+        <!-- Konten dirender secara dinamis oleh JavaScript -->
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-6xl mx-auto px-4 py-6 text-center text-xs text-slate-500 border-t border-white/5 mt-12 no-print">
+        MISSION: PROBABILITY – Petualangan Menaklukkan Dunia Peluang • Media Pembelajaran Interaktif Matematika SMA
+    </footer>
+
+    <script>
+        /* ============================================================================
+           1. DATA KURIKULUM & BANK SOAL TERVERIFIKASI (MATEMATIKA SMA)
+           ============================================================================ */
+
+        // Data Materi Pembelajaran Lengkap (6 Modul Utama)
+        const MATERI_DATA = [
+            {
+                id: 'ruang-sampel',
+                title: 'Ruang Sampel & Titik Sampel',
+                icon: '🎲',
+                badge: 'Dasar Peluang',
+                summary: 'Memahami seluruh kemungkinan hasil suatu percobaan acak dan anggota-anggotanya.',
+                content: `
+                    <div class="space-y-4 text-slate-200 leading-relaxed">
+                        <p><strong class="text-cyber-cyan">1. Percobaan Acak:</strong> Kegiatan yang memberikan beberapa kemungkinan hasil, tetapi hasil pastinya tidak dapat ditentukan sebelum percobaan dilakukan (contoh: melempar dadu atau koin).</p>
+                        <p><strong class="text-cyber-cyan">2. Ruang Sampel ($S$):</strong> Himpunan dari semua hasil yang mungkin terjadi pada suatu percobaan. Banyaknya anggota ruang sampel dilambangkan dengan $n(S)$.</p>
+                        <p><strong class="text-cyber-cyan">3. Titik Sampel:</strong> Setiap anggota tunggal yang berada di dalam ruang sampel $S$.</p>
+                        <p><strong class="text-cyber-cyan">4. Kejadian ($A$):</strong> Himpunan bagian dari ruang sampel $S$ yang memiliki karakteristik tertentu.</p>
+                        
+                        <div class="formula-box bg-space-950/90 border border-cyber-cyan/30 rounded-xl p-4 my-4">
+                            <div class="text-xs uppercase tracking-wider text-slate-400 mb-2">Rumus Jumlah Anggota Ruang Sampel</div>
+                            <ul class="space-y-2 text-sm sm:text-base">
+                                <li>• Pelemparan $k$ buah koin: $n(S) = 2^k$</li>
+                                <li>• Pelemparan $k$ buah dadu bermata 6: $n(S) = 6^k$</li>
+                                <li>• Gabungan percobaan independen: $n(S) = n(S_1) \\times n(S_2)$</li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-space-800/80 border-l-4 border-cyber-gold rounded-r-xl p-4">
+                            <h4 class="font-bold text-cyber-gold mb-1">Contoh Soal & Pembahasan:</h4>
+                            <p class="text-sm mb-2"><strong>Soal:</strong> Dua buah dadu bermata 6 dilempar undi bersama-sama satu kali. Tentukan banyak anggota ruang sampel $n(S)$ dan banyak titik sampel munculnya mata dadu berjumlah 9!</p>
+                            <p class="text-sm text-slate-300"><strong>Pembahasan:</strong><br>
+                            • Banyak ruang sampel 2 dadu: $n(S) = 6^2 = 36$ titik sampel.<br>
+                            • Kejadian $A$ (jumlah mata dadu = 9): $A = \\{(3,6), (4,5), (5,4), (6,3)\\}$.<br>
+                            • Jadi, terdapat $n(A) = 4$ titik sampel.</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 'faktorial',
+                title: 'Notasi Faktorial ($n!$)',
+                icon: '❗',
+                badge: 'Pondasi Kaidah Pencacahan',
+                summary: 'Perkalian bilangan asli berurutan dari $n$ hingga $1$ sebagai dasar permutasi dan kombinasi.',
+                content: `
+                    <div class="space-y-4 text-slate-200 leading-relaxed">
+                        <p>Untuk setiap bilangan asli $n$, <strong class="text-cyber-cyan">faktorial</strong> dilambangkan dengan $n!$ (dibaca "$n$ faktorial") didefinisikan sebagai hasil perkalian semua bilangan asli dari $1$ sampai dengan $n$.</p>
+                        
+                        <div class="formula-box bg-space-950/90 border border-cyber-cyan/30 rounded-xl p-4 my-4">
+                            <div class="text-xs uppercase tracking-wider text-slate-400 mb-2">Definisi & Sifat Penting Faktorial</div>
+                            <div class="space-y-2 text-sm sm:text-base">
+                                <p>$$n! = n \\times (n-1) \\times (n-2) \\times \\dots \\times 3 \\times 2 \\times 1$$</p>
+                                <p>Kesepakatan khusus: $0! = 1$ dan $1! = 1$</p>
+                                <p>Sifat rekursif: $n! = n \\times (n-1)!$</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-space-800/80 border-l-4 border-cyber-gold rounded-r-xl p-4">
+                            <h4 class="font-bold text-cyber-gold mb-1">Contoh Soal & Pembahasan:</h4>
+                            <p class="text-sm mb-2"><strong>Soal:</strong> Hitunglah nilai dari $\\dfrac{8!}{5! \\times 3!}$.</p>
+                            <p class="text-sm text-slate-300"><strong>Pembahasan:</strong><br>
+                            Jabarkan $8!$ sampai berhenti di $5!$ agar dapat disederhanakan:<br>
+                            $$\\frac{8!}{5! \\times 3!} = \\frac{8 \\times 7 \\times 6 \\times 5!}{5! \\times (3 \\times 2 \\times 1)} = \\frac{8 \\times 7 \\times 6}{6} = 8 \\times 7 = 56$$</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 'aturan-pengisian',
+                title: 'Aturan Pengisian Tempat',
+                icon: '🔢',
+                badge: 'Kaidah Pencacahan',
+                summary: 'Menentukan banyak cara menyusun kejadian bertahap menggunakan aturan perkalian dan penjumlahan.',
+                content: `
+                    <div class="space-y-4 text-slate-200 leading-relaxed">
+                        <p><strong class="text-cyber-cyan">1. Aturan Perkalian:</strong> Jika suatu kegiatan terdiri atas $k$ tahap yang berurutan, di mana tahap ke-1 dapat dilakukan dalam $n_1$ cara, tahap ke-2 dalam $n_2$ cara, ..., dan tahap ke-$k$ dalam $n_k$ cara, maka total cara menyelesaikan seluruh kegiatan adalah:</p>
+                        <div class="formula-box bg-space-950/90 border border-cyber-cyan/30 rounded-xl p-4 my-3">
+                            <p class="text-center">$$\\text{Total Cara} = n_1 \\times n_2 \\times n_3 \\times \\dots \\times n_k$$</p>
+                        </div>
+                        <p><strong class="text-cyber-cyan">2. Aturan Penjumlahan:</strong> Digunakan jika beberapa kejadian bersifat saling lepas (pilihan alternatif yang tidak dilakukan bersamaan), maka total cara adalah $n_1 + n_2 + \\dots + n_k$.</p>
+                        <p><strong class="text-cyber-cyan">Strategi Kotak (Filling Slots):</strong> Buatlah kotak sebanyak posisi yang diminta, lalu isilah kotak yang memiliki <em>syarat khusus</em> terlebih dahulu (misal: angka ratusan tidak boleh 0, atau angka satuan harus ganjil/genap).</p>
+
+                        <div class="bg-space-800/80 border-l-4 border-cyber-gold rounded-r-xl p-4">
+                            <h4 class="font-bold text-cyber-gold mb-1">Contoh Soal & Pembahasan:</h4>
+                            <p class="text-sm mb-2"><strong>Soal:</strong> Dari angka-angka $1, 2, 3, 4, 5, 6$ akan dibentuk bilangan ratusan ganjil dengan syarat tidak ada angka yang berulang. Berapa banyak bilangan yang dapat dibentuk?</p>
+                            <p class="text-sm text-slate-300"><strong>Pembahasan:</strong><br>
+                            Bilangan ratusan terdiri dari 3 posisi: [Ratusan] [Puluhan] [Satuan].<br>
+                            • <strong>Kotak Satuan (syarat ganjil):</strong> Pilihan angka ganjil adalah $\\{1, 3, 5\\}$ $\\rightarrow$ <strong>3 cara</strong>.<br>
+                            • <strong>Kotak Ratusan:</strong> Dari 6 angka, 1 angka sudah dipakai di satuan $\\rightarrow$ tersisa <strong>5 cara</strong>.<br>
+                            • <strong>Kotak Puluhan:</strong> Tersisa $6 - 2 =$ <strong>4 cara</strong>.<br>
+                            Total bilangan = $5 \\times 4 \\times 3 = 60$ bilangan.</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 'permutasi',
+                title: 'Permutasi (Memperhatikan Urutan)',
+                icon: '🏆',
+                badge: 'Susunan Berurutan',
+                summary: 'Penyusunan objek dengan memperhatikan urutan posisi (AB berbeda dengan BA).',
+                content: `
+                    <div class="space-y-4 text-slate-200 leading-relaxed">
+                        <p><strong class="text-cyber-cyan">Permutasi</strong> adalah banyaknya cara menyusun $r$ unsur yang diambil dari $n$ unsur yang tersedia dengan <strong>memperhatikan urutan</strong> (contoh: pemilihan ketua, sekretaris, bendahara; susunan juara; penyusunan huruf/angka).</p>
+                        
+                        <div class="formula-box bg-space-950/90 border border-cyber-cyan/30 rounded-xl p-4 my-4 space-y-3">
+                            <div>
+                                <div class="text-xs text-slate-400">1. Permutasi $r$ unsur dari $n$ unsur berbeda ($r \\le n$):</div>
+                                <p>$$P(n, r) = {}_nP_r = \\frac{n!}{(n - r)!}$$</p>
+                            </div>
+                            <div class="border-t border-white/10 pt-2">
+                                <div class="text-xs text-slate-400">2. Permutasi dengan unsur yang sama ($k_1, k_2, \\dots$ unsur sama):</div>
+                                <p>$$P = \\frac{n!}{k_1! \\times k_2! \\times \\dots \\times k_m!}$$</p>
+                            </div>
+                            <div class="border-t border-white/10 pt-2">
+                                <div class="text-xs text-slate-400">3. Permutasi Siklis (susunan melingkar dari $n$ unsur):</div>
+                                <p>$$P_{\\text{siklis}} = (n - 1)!$$</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-space-800/80 border-l-4 border-cyber-gold rounded-r-xl p-4">
+                            <h4 class="font-bold text-cyber-gold mb-1">Contoh Soal & Pembahasan:</h4>
+                            <p class="text-sm mb-2"><strong>Soal:</strong> Dari 8 finalis lomba sains akan dipilih Juara 1, Juara 2, dan Juara 3. Berapa banyak susunan pemenang yang mungkin?</p>
+                            <p class="text-sm text-slate-300"><strong>Pembahasan:</strong><br>
+                            Karena jabatan Juara 1, 2, dan 3 memiliki urutan berbeda, gunakan permutasi $P(8, 3)$:<br>
+                            $$P(8, 3) = \\frac{8!}{(8-3)!} = \\frac{8!}{5!} = 8 \\times 7 \\times 6 = 336 \\text{ susunan}$$</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 'kombinasi',
+                title: 'Kombinasi (Mengabaikan Urutan)',
+                icon: '🤝',
+                badge: 'Pemilihan Kelompok',
+                summary: 'Pemilihan kelompok objek tanpa memperhatikan urutan pengambilan (AB sama dengan BA).',
+                content: `
+                    <div class="space-y-4 text-slate-200 leading-relaxed">
+                        <p><strong class="text-cyber-cyan">Kombinasi</strong> adalah banyaknya cara memilih $r$ unsur dari $n$ unsur yang berbeda <strong>tanpa memperhatikan urutan</strong> (contoh: memilih tim delegasi, mengambil bola sekaligus dari kantong, jabat tangan).</p>
+                        
+                        <div class="formula-box bg-space-950/90 border border-cyber-cyan/30 rounded-xl p-4 my-4">
+                            <div class="text-xs uppercase tracking-wider text-slate-400 mb-2">Rumus Kombinasi</div>
+                            <p>$$C(n, r) = {}_nC_r = \\binom{n}{r} = \\frac{n!}{r! \\times (n - r)!}$$</p>
+                        </div>
+
+                        <div class="bg-space-800/80 border-l-4 border-cyber-gold rounded-r-xl p-4">
+                            <h4 class="font-bold text-cyber-gold mb-1">Contoh Soal & Pembahasan:</h4>
+                            <p class="text-sm mb-2"><strong>Soal:</strong> Dalam sebuah kotak terdapat 6 bola merah dan 4 bola putih. Akan diambil 3 bola sekaligus secara acak. Tentukan banyak cara terambilnya 2 bola merah dan 1 bola putih!</p>
+                            <p class="text-sm text-slate-300"><strong>Pembahasan:</strong><br>
+                            Pengambilan sekaligus tidak memperhatikan urutan $\\rightarrow$ gunakan kombinasi:<br>
+                            • Memilih 2 merah dari 6: $C(6, 2) = \\frac{6!}{2! \\cdot 4!} = \\frac{6 \\times 5}{2 \\times 1} = 15$ cara.<br>
+                            • Memilih 1 putih dari 4: $C(4, 1) = \\frac{4!}{1! \\cdot 3!} = 4$ cara.<br>
+                            • Total cara = $15 \\times 4 = 60$ cara.</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 'peluang',
+                title: 'Peluang Kejadian & Komplemen',
+                icon: '🎯',
+                badge: 'Inti Probabilitas',
+                summary: 'Menghitung nilai peluang suatu kejadian ($0 \\le P(A) \\le 1$), frekuensi harapan, dan komplemen.',
+                content: `
+                    <div class="space-y-4 text-slate-200 leading-relaxed">
+                        <p><strong class="text-cyber-cyan">Peluang Kejadian $A$</strong> adalah perbandingan antara banyaknya titik sampel kejadian $A$ terhadap banyaknya anggota ruang sampel $S$.</p>
+                        
+                        <div class="formula-box bg-space-950/90 border border-cyber-cyan/30 rounded-xl p-4 my-4 space-y-3">
+                            <div>
+                                <div class="text-xs text-slate-400">1. Rumus Peluang Teoritis Kejadian $A$:</div>
+                                <p>$$P(A) = \\frac{n(A)}{n(S)}, \\quad \\text{dengan } 0 \\le P(A) \\le 1$$</p>
+                            </div>
+                            <div class="border-t border-white/10 pt-2">
+                                <div class="text-xs text-slate-400">2. Peluang Komplemen ($A^c$ = bukan kejadian $A$):</div>
+                                <p>$$P(A^c) = 1 - P(A)$$</p>
+                            </div>
+                            <div class="border-t border-white/10 pt-2">
+                                <div class="text-xs text-slate-400">3. Frekuensi Harapan ($F_h$) dalam $N$ kali percobaan:</div>
+                                <p>$$F_h(A) = P(A) \\times N$$</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-space-800/80 border-l-4 border-cyber-gold rounded-r-xl p-4">
+                            <h4 class="font-bold text-cyber-gold mb-1">Contoh Soal & Pembahasan:</h4>
+                            <p class="text-sm mb-2"><strong>Soal:</strong> Sebuah kantong berisi 5 kelereng biru dan 3 kelereng kuning. Diambil 2 kelereng sekaligus. Berapa peluang terambil keduanya kelereng biru?</p>
+                            <p class="text-sm text-slate-300"><strong>Pembahasan:</strong><br>
+                            • Total kelereng = $5 + 3 = 8$.<br>
+                            • Ruang sampel: $n(S) = C(8, 2) = \\frac{8 \\times 7}{2} = 28$.<br>
+                            • Kejadian $A$ (2 biru dari 5): $n(A) = C(5, 2) = \\frac{5 \\times 4}{2} = 10$.<br>
+                            • Peluang: $P(A) = \\frac{n(A)}{n(S)} = \\frac{10}{28} = \\frac{5}{14}$.</p>
+                        </div>
+                    </div>
+                `
+            }
+        ];
+
+        // Data Game 3 Level (Masing-masing 5 soal interaktif dengan timer & pembahasan)
+        const GAME_LEVELS = [
+            {
+                level: 1,
+                title: 'Sektor 1: Gerbang Faktorial & Ruang Sampel',
+                subtitle: 'Faktorial, Ruang Sampel, dan Titik Sampel',
+                timeLimit: 180, // 3 menit
+                passingScore: 60, // minimal 3 dari 5 benar (60 poin) untuk membuka level berikutnya
+                icon: '🛸',
+                description: 'Kalibrasi radar navigasi dengan menguasai dasar faktorial serta pemetaan titik dan ruang sampel.',
+                questions: [
+                    {
+                        q: 'Nilai dari $\\dfrac{7!}{4! \\times 3!}$ adalah ...',
+                        options: ['21', '35', '42', '210'],
+                        answer: 1,
+                        explanation: '$\\dfrac{7!}{4! \\times 3!} = \\dfrac{7 \\times 6 \\times 5 \\times 4!}{4! \\times (3 \\times 2 \\times 1)} = \\dfrac{7 \\times 6 \\times 5}{6} = 35$.'
+                    },
+                    {
+                        q: 'Pada percobaan pelemparan 3 buah uang logam (koin) dan 1 buah dadu bermata 6 secara bersamaan, banyak anggota ruang sampel $n(S)$ adalah ...',
+                        options: ['18', '24', '36', '48'],
+                        answer: 3,
+                        explanation: 'Ruang sampel 3 koin adalah $2^3 = 8$, sedangkan 1 dadu adalah $6^1 = 6$. Maka $n(S) = 8 \\times 6 = 48$ titik sampel.'
+                    },
+                    {
+                        q: 'Dua buah dadu bermata 6 dilempar undi bersama satu kali. Banyak titik sampel yang menunjukkan jumlah kedua mata dadu sama dengan 10 adalah ...',
+                        options: ['2', '3', '4', '5'],
+                        answer: 1,
+                        explanation: 'Pasangan mata dadu yang berjumlah 10 adalah $(4,6), (5,5),$ dan $(6,4)$. Jadi terdapat $3$ titik sampel.'
+                    },
+                    {
+                        q: 'Bentuk sederhana dari $\\dfrac{(n + 1)!}{(n - 1)!}$ adalah ...',
+                        options: ['$n^2 + n$', '$n^2 - 1$', '$n + 1$', '$n^2 - n$'],
+                        answer: 0,
+                        explanation: '$\\dfrac{(n+1)!}{(n-1)!} = \\dfrac{(n+1) \\cdot n \\cdot (n-1)!}{(n-1)!} = n(n+1) = n^2 + n$.'
+                    },
+                    {
+                        q: 'Empat buah koin dilempar sekaligus. Banyak titik sampel munculnya tepat 2 sisi Gambar ($G$) adalah ...',
+                        options: ['4', '6', '8', '12'],
+                        answer: 1,
+                        explanation: 'Titik sampel dengan 2 Gambar dan 2 Angka adalah: $GGAA, GAGA, GAAG, AGGA, AGAG, AAGG$ (atau $C(4,2) = 6$ titik sampel).'
+                    }
+                ]
+            },
+            {
+                level: 2,
+                title: 'Sektor 2: Medan Aturan Pengisian & Peluang',
+                subtitle: 'Aturan Pengisian Tempat dan Peluang Kejadian',
+                timeLimit: 240, // 4 menit
+                passingScore: 60,
+                icon: '⚡',
+                description: 'Retas kode keamanan brankas kuantum menggunakan aturan pengisian tempat dan hitung peluang keberhasilan misi.',
+                questions: [
+                    {
+                        q: 'Dari angka-angka $0, 1, 2, 3, 4, 5$ akan disusun bilangan ratusan (3 digit) dengan syarat tidak ada angka yang berulang. Banyak bilangan yang dapat dibentuk adalah ...',
+                        options: ['100', '120', '180', '216'],
+                        answer: 0,
+                        explanation: 'Kotak Ratusan tidak boleh 0 (pilihan: $1,2,3,4,5 \\rightarrow 5$ cara). Kotak Puluhan tersisa $5$ cara (angka 0 boleh masuk). Kotak Satuan tersisa $4$ cara. Total = $5 \\times 5 \\times 4 = 100$ bilangan.'
+                    },
+                    {
+                        q: 'Kota A dan Kota B dihubungkan oleh 4 jalan, sedangkan Kota B dan Kota C dihubungkan oleh 3 jalan. Seseorang bepergian dari A ke C melalui B, lalu kembali ke A melalui B tanpa melewati jalan yang sama saat pergi. Banyak rute perjalanan pulang-pergi adalah ...',
+                        options: ['36', '72', '120', '144'],
+                        answer: 1,
+                        explanation: 'Pergi (A $\\rightarrow$ B $\\rightarrow$ C): $4 \\times 3 = 12$ cara. Pulang (C $\\rightarrow$ B $\\rightarrow$ A tanpa jalan sama): $2 \\times 3 = 6$ cara. Total = $12 \\times 6 = 72$ rute.'
+                    },
+                    {
+                        q: 'Sebuah dadu bermata 6 dilempar satu kali. Peluang munculnya mata dadu bilangan prima atau kelipatan 3 adalah ...',
+                        options: ['$\\dfrac{1}{2}$', '$\\dfrac{2}{3}$', '$\\dfrac{5}{6}$', '$\\dfrac{1}{3}$'],
+                        answer: 2,
+                        explanation: '$S = \\{1,2,3,4,5,6\\} \\Rightarrow n(S)=6$. Bilangan prima $= \\{2,3,5\\}$, kelipatan 3 $= \\{3,6\\}$. Gabungannya $A = \\{2,3,5,6\\} \\Rightarrow n(A)=4$. Maka $P(A) = \\dfrac{4}{6} = \\dfrac{2}{3}$. (Perhatikan opsi: $\\dfrac{2}{3}$ ada di indeks 1!)'
+                    },
+                    {
+                        q: 'Peluang seorang atlet memanah tepat sasaran adalah $0,82$. Jika atlet tersebut melakukan $150$ kali tembakan, frekuensi harapan tembakan yang <strong>meleset</strong> adalah ...',
+                        options: ['27 kali', '54 kali', '123 kali', '18 kali'],
+                        answer: 0,
+                        explanation: 'Peluang meleset $P(A^c) = 1 - 0,82 = 0,18$. Frekuensi harapan meleset $F_h = 0,18 \\times 150 = 27$ kali.'
+                    },
+                    {
+                        q: 'Dua buah dadu dilempar undi bersama satu kali. Peluang munculnya kedua mata dadu berjumlah lebih dari 9 adalah ...',
+                        options: ['$\\dfrac{1}{12}$', '$\\dfrac{1}{9}$', '$\\dfrac{1}{6}$', '$\\dfrac{5}{36}$'],
+                        answer: 2,
+                        explanation: 'Jumlah $> 9$ berarti jumlah 10, 11, atau 12: $\\{(4,6),(5,5),(6,4),(5,6),(6,5),(6,6)\\} \\Rightarrow n(A) = 6$. Dengan $n(S) = 36$, maka $P(A) = \\dfrac{6}{36} = \\dfrac{1}{6}$.'
+                    }
+                ]
+            },
+            {
+                level: 3,
+                title: 'Sektor 3: Benteng Permutasi & Kombinasi',
+                subtitle: 'Permutasi Unsur Berbeda/Sama/Siklis & Kombinasi',
+                timeLimit: 300, // 5 menit
+                passingScore: 60,
+                icon: '👑',
+                description: 'Taklukkan inti pertahanan Dunia Peluang dengan membedakan susunan berurutan dan pemilihan tim.',
+                questions: [
+                    {
+                        q: 'Banyaknya susunan kata berbeda yang dapat dibentuk dari semua huruf pada kata <strong>"MATEMATIKA"</strong> adalah ...',
+                        options: ['151.200', '302.400', '75.600', '1.814.400'],
+                        answer: 0,
+                        explanation: 'Total huruf $n = 10$. Huruf kembar: M = 2, A = 3, T = 2. Permutasi unsur sama: $P = \\dfrac{10!}{2! \\cdot 3! \\cdot 2!} = \\dfrac{3.628.800}{2 \\times 6 \\times 2} = \\dfrac{3.628.800}{24} = 151.200$.'
+                    },
+                    {
+                        q: 'Sebuah rapat OSIS dihadiri oleh 6 pengurus yang duduk mengelilingi meja bundar. Jika Ketua dan Wakil Ketua harus selalu duduk berdampingan, banyak susunan duduk yang mungkin adalah ...',
+                        options: ['24', '48', '120', '240'],
+                        answer: 1,
+                        explanation: 'Ketua & Wakil dianggap 1 kesatuan, sehingga ada $5$ unsur melingkar: $(5-1)! = 4! = 24$ cara. Ketua & Wakil dapat bertukar posisi sebanyak $2! = 2$ cara. Total = $24 \\times 2 = 48$ susunan.'
+                    },
+                    {
+                        q: 'Dari 9 siswa putra dan 6 siswa putri akan dibentuk tim ekspedisi beranggotakan 5 orang yang terdiri atas 3 putra dan 2 putri. Banyak cara membentuk tim tersebut adalah ...',
+                        options: ['99', '630', '1.260', '2.520'],
+                        answer: 2,
+                        explanation: 'Memilih tim mengabaikan urutan (Kombinasi): $C(9,3) \\times C(6,2) = \\dfrac{9 \\times 8 \\times 7}{3 \\times 2 \\times 1} \\times \\dfrac{6 \\times 5}{2 \\times 1} = 84 \\times 15 = 1.260$ cara.'
+                    },
+                    {
+                        q: 'Dalam suatu pertemuan terdapat 12 orang peserta. Jika setiap peserta saling berjabat tangan satu sama lain tepat satu kali, banyak jabat tangan yang terjadi adalah ...',
+                        options: ['66', '132', '144', '24'],
+                        answer: 0,
+                        explanation: 'Jabat tangan melibatkan 2 orang tanpa urutan: $C(12, 2) = \\dfrac{12 \\times 11}{2} = 66$ jabat tangan.'
+                    },
+                    {
+                        q: 'Dari 7 calon pengurus kelas akan dipilih Ketua, Sekretaris, dan Bendahara. Banyak susunan pengurus berbeda yang dapat dibentuk adalah ...',
+                        options: ['35', '105', '210', '343'],
+                        answer: 2,
+                        explanation: 'Jabatan berbeda memperhatikan urutan (Permutasi): $P(7, 3) = \\dfrac{7!}{4!} = 7 \\times 6 \\times 5 = 210$ susunan.'
+                    }
+                ]
+            }
+        ];
+
+        // Perbaikan indeks jawaban soal nomor 3 Level 2 agar 100% akurat (2/3 ada di indeks 1)
+        GAME_LEVELS[1].questions[2].answer = 1;
+
+        // Data Ujian Akhir: 10 Soal Pilihan Ganda (5 poin/soal = 50 poin) + 7 Soal Essay (total 50 poin)
+        const EXAM_PG = [
+            {
+                q: 'Nilai dari $\\dfrac{9!}{6! \\times 3!} - \\dfrac{6!}{4! \\times 2!}$ adalah ...',
+                options: ['54', '69', '84', '99'],
+                answer: 1,
+                explanation: '$\\dfrac{9 \\times 8 \\times 7}{6} - \\dfrac{6 \\times 5}{2} = 84 - 15 = 69$.'
+            },
+            {
+                q: 'Pada pelemparan 2 buah dadu bermata 6 dan 2 buah koin secara bersamaan, banyaknya anggota ruang sampel $n(S)$ adalah ...',
+                options: ['48', '72', '144', '216'],
+                answer: 2,
+                explanation: '$n(S) = 6^2 \\times 2^2 = 36 \\times 4 = 144$ titik sampel.'
+            },
+            {
+                q: 'Dari angka-angka $2, 3, 4, 5, 6, 7, 8$ akan dibentuk bilangan ratusan genap dengan angka-angka yang berbeda. Banyaknya bilangan yang terbentuk adalah ...',
+                options: ['90', '120', '150', '210'],
+                answer: 1,
+                explanation: 'Kotak Satuan (genap: $2,4,6,8$) = $4$ cara. Kotak Ratusan = $6$ cara. Kotak Puluhan = $5$ cara. Total = $6 \\times 5 \\times 4 = 120$ bilangan.'
+            },
+            {
+                q: 'Banyaknya susunan huruf berbeda yang dapat dibentuk dari kata <strong>"STATISTIKA"</strong> adalah ...',
+                options: ['50.400', '75.600', '151.200', '302.400'],
+                answer: 1,
+                explanation: 'Total 10 huruf: S=2, T=3, A=2, I=2. $P = \\dfrac{10!}{2! \\cdot 3! \\cdot 2! \\cdot 2!} = \\dfrac{3.628.800}{48} = 75.600$.'
+            },
+            {
+                q: 'Sebuah keluarga yang terdiri dari Ayah, Ibu, dan 4 orang anak duduk mengelilingi meja makan bundar. Jika Ayah dan Ibu selalu duduk berdampingan, banyak cara mereka duduk adalah ...',
+                options: ['24', '48', '96', '120'],
+                answer: 1,
+                explanation: 'Ayah & Ibu dianggap 1 unit $\\rightarrow$ 5 unit melingkar: $(5-1)! = 24$. Ayah & Ibu bertukar tempat: $2! = 2$. Total = $24 \\times 2 = 48$ cara.'
+            },
+            {
+                q: 'Seorang siswa diminta mengerjakan 7 soal dari 10 soal yang tersedia, dengan syarat soal nomor 1 sampai nomor 3 wajib dikerjakan. Banyak pilihan soal yang dapat diambil siswa tersebut adalah ...',
+                options: ['21', '35', '42', '120'],
+                answer: 1,
+                explanation: '3 soal wajib sudah pasti dipilih, maka siswa tinggal memilih $7 - 3 = 4$ soal dari $10 - 3 = 7$ soal sisa: $C(7, 4) = \\dfrac{7 \\times 6 \\times 5}{3 \\times 2 \\times 1} = 35$ pilihan.'
+            },
+            {
+                q: 'Sebuah kantong berisi 6 bola merah dan 4 bola biru. Dari kantong tersebut diambil 3 bola sekaligus secara acak. Peluang terambilnya 2 bola merah dan 1 bola biru adalah ...',
+                options: ['$\\dfrac{1}{3}$', '$\\dfrac{1}{2}$', '$\\dfrac{3}{5}$', '$\\dfrac{2}{5}$'],
+                answer: 1,
+                explanation: '$n(S) = C(10,3) = \\dfrac{10 \\times 9 \\times 8}{6} = 120$. $n(A) = C(6,2) \\times C(4,1) = 15 \\times 4 = 60$. Peluang $P(A) = \\dfrac{60}{120} = \\dfrac{1}{2}$.'
+            },
+            {
+                q: 'Dua buah dadu bermata 6 dilempar undi bersama satu kali. Peluang munculnya kedua mata dadu berjumlah 7 atau 11 adalah ...',
+                options: ['$\\dfrac{1}{6}$', '$\\dfrac{2}{9}$', '$\\dfrac{1}{4}$', '$\\dfrac{5}{18}$'],
+                answer: 1,
+                explanation: 'Jumlah 7: $\\{(1,6),(2,5),(3,4),(4,3),(5,2),(6,1)\\}$ (6 titik). Jumlah 11: $\\{(5,6),(6,5)\\}$ (2 titik). Total $n(A) = 8$. $P(A) = \\dfrac{8}{36} = \\dfrac{2}{9}$.'
+            },
+            {
+                q: 'Dari seperangkat kartu bridge (52 kartu) diambil satu kartu secara acak. Peluang terambilnya kartu King atau kartu berwarna merah adalah ...',
+                options: ['$\\dfrac{7}{13}$', '$\\dfrac{15}{26}$', '$\\dfrac{8}{13}$', '$\\dfrac{1}{2}$'],
+                answer: 0,
+                explanation: 'Kartu merah = 26, kartu King = 4, irisan (King merah) = 2. $n(A) = 26 + 4 - 2 = 28$. $P(A) = \\dfrac{28}{52} = \\dfrac{7}{13}$.'
+            },
+            {
+                q: 'Peluang kelulusan ujian praktik seorang taruna adalah $0,85$. Jika terdapat $200$ taruna yang mengikuti ujian tersebut, perkiraan banyaknya taruna yang <strong>tidak lulus</strong> adalah ...',
+                options: ['15 orang', '30 orang', '170 orang', '185 orang'],
+                answer: 1,
+                explanation: 'Peluang tidak lulus $P(A^c) = 1 - 0,85 = 0,15$. Frekuensi harapan tidak lulus = $0,15 \\times 200 = 30$ orang.'
+            }
+        ];
+
+        // 7 Soal Essay dengan bobot total tepat 50 poin (6 soal x 7 poin + 1 soal x 8 poin = 50 poin)
+        const EXAM_ESSAY = [
+            {
+                id: 'e1',
+                maxPoints: 7,
+                topic: 'Notasi Faktorial',
+                q: 'Tentukan nilai bilangan asli $n$ yang memenuhi persamaan $\\dfrac{(n + 2)!}{n!} = 56$. Tuliskan langkah pengerjaannya!',
+                keywords: ['(n+2)', '(n+1)', 'n!', '56', '8', '7'],
+                expectedValues: ['6'],
+                solution: 'Langkah 1: Jabarkan $(n+2)! = (n+2)(n+1)n!$.\nLangkah 2: Sederhanakan $\\frac{(n+2)(n+1)n!}{n!} = 56 \\Rightarrow (n+2)(n+1) = 56$.\nLangkah 3: Karena $8 \\times 7 = 56$, maka $n + 2 = 8 \\Rightarrow n = 6$ (Jawaban akhir: 6).'
+            },
+            {
+                id: 'e2',
+                maxPoints: 7,
+                topic: 'Ruang Sampel & Titik Sampel',
+                q: 'Tiga buah uang logam (koin) dilempar undi secara bersamaan satu kali. Tentukan banyaknya anggota ruang sampel $n(S)$ dan tuliskan semua titik sampel yang memiliki minimal 2 sisi Angka ($A$)!',
+                keywords: ['2^3', '8', 'AAA', 'AAG', 'AGA', 'GAA'],
+                expectedValues: ['8', '4'],
+                solution: 'Langkah 1: Banyak ruang sampel 3 koin adalah $n(S) = 2^3 = 8$.\nLangkah 2: Titik sampel minimal 2 Angka (2 Angka atau 3 Angka) adalah {AAA, AAG, AGA, GAA}, sehingga terdapat 4 titik sampel.'
+            },
+            {
+                id: 'e3',
+                maxPoints: 7,
+                topic: 'Aturan Pengisian Tempat',
+                q: 'Dari angka-angka $1, 2, 3, 4, 5, 6, 7$ akan disusun bilangan ratusan (3 digit) yang bernilai lebih dari $400$ dengan syarat tidak ada angka yang berulang. Berapa banyak bilangan yang dapat dibentuk?',
+                keywords: ['ratusan', '4', '6', '5', 'perkalian'],
+                expectedValues: ['120'],
+                solution: 'Langkah 1: Kotak Ratusan (> 400) dapat diisi angka {4, 5, 6, 7} = 4 cara.\nLangkah 2: Kotak Puluhan dapat diisi sisa 6 angka = 6 cara.\nLangkah 3: Kotak Satuan dapat diisi sisa 5 angka = 5 cara.\nLangkah 4: Total bilangan = $4 \\times 6 \\times 5 = 120$ bilangan.'
+            },
+            {
+                id: 'e4',
+                maxPoints: 7,
+                topic: 'Permutasi',
+                q: 'Dari 8 kandidat terbaik akan dipilih posisi Ketua, Wakil Ketua, Sekretaris, dan Bendahara pada tim misi luar angkasa. Hitunglah banyaknya susunan pengurus yang dapat dibentuk menggunakan rumus permutasi!',
+                keywords: ['P(8,4)', '8!', '4!', '8', '7', '6', '5'],
+                expectedValues: ['1680', '1.680'],
+                solution: 'Langkah 1: Gunakan permutasi $P(8, 4) = \\frac{8!}{(8-4)!} = \\frac{8!}{4!}$.\nLangkah 2: Hitung $8 \\times 7 \\times 6 \\times 5 = 1.680$ susunan pengurus.'
+            },
+            {
+                id: 'e5',
+                maxPoints: 7,
+                topic: 'Kombinasi',
+                q: 'Sebuah tim peneliti terdiri atas 5 orang akan dipilih dari 6 ahli fisika dan 5 ahli matematika. Berapa banyak cara membentuk tim jika disyaratkan harus terdiri dari 3 ahli fisika dan 2 ahli matematika?',
+                keywords: ['C(6,3)', 'C(5,2)', 'kombinasi', '20', '10'],
+                expectedValues: ['200'],
+                solution: 'Langkah 1: Memilih 3 ahli fisika dari 6: $C(6, 3) = \\frac{6!}{3! \\cdot 3!} = 20$ cara.\nLangkah 2: Memilih 2 ahli matematika dari 5: $C(5, 2) = \\frac{5!}{2! \\cdot 3!} = 10$ cara.\nLangkah 3: Total cara = $20 \\times 10 = 200$ cara.'
+            },
+            {
+                id: 'e6',
+                maxPoints: 7,
+                topic: 'Peluang Kejadian',
+                q: 'Di dalam sebuah kotak terdapat 7 kelereng hijau dan 3 kelereng kuning. Jika diambil 2 kelereng sekaligus secara acak, tentukan peluang terambilnya 1 kelereng hijau dan 1 kelereng kuning!',
+                keywords: ['C(10,2)', '45', 'C(7,1)', 'C(3,1)', '21'],
+                expectedValues: ['21/45', '7/15'],
+                solution: 'Langkah 1: Total kelereng = 10. Ruang sampel $n(S) = C(10, 2) = \\frac{10 \\times 9}{2} = 45$.\nLangkah 2: Kejadian $A$ (1 hijau, 1 kuning): $n(A) = C(7, 1) \\times C(3, 1) = 7 \\times 3 = 21$.\nLangkah 3: Peluang $P(A) = \\frac{21}{45} = \\frac{7}{15}$.'
+            },
+            {
+                id: 'e7',
+                maxPoints: 8,
+                topic: 'Peluang Komplemen & Kombinasi',
+                q: 'Sebuah kotak berisi 5 bola merah dan 4 bola putih. Akan diambil 3 bola sekaligus secara acak. Tentukan peluang terambilnya <strong>sekurang-kurangnya 1 bola merah</strong>!',
+                keywords: ['C(9,3)', '84', 'C(4,3)', '4', 'komplemen', '1 -'],
+                expectedValues: ['80/84', '20/21'],
+                solution: 'Langkah 1: Ruang sampel $n(S) = C(9, 3) = \\frac{9 \\times 8 \\times 7}{6} = 84$.\nLangkah 2: Gunakan komplemen ($A^c$ = tidak ada bola merah / ketiganya putih): $n(A^c) = C(4, 3) = 4$, sehingga $P(A^c) = \\frac{4}{84} = \\frac{1}{21}$.\nLangkah 3: Peluang minimal 1 merah: $P(A) = 1 - \\frac{1}{21} = \\frac{20}{21}$ (atau $\\frac{80}{84}$).'
+            }
+        ];
+
+        /* ============================================================================
+           2. STATE MANAGEMENT & PENYIMPANAN SESI (SESSION STORAGE)
+           ============================================================================ */
+
+        const DEFAULT_STATE = {
+            playerName: 'Agen Peluang',
+            currentView: 'intro', // intro, menu, materi, level, exam, result, reflection
+            activeMateriId: 'ruang-sampel',
+            activeLevelNum: 1,
+            levels: {
+                1: { unlocked: true, completed: false, score: 0, correct: 0, wrong: 0, timeSpent: 0 },
+                2: { unlocked: false, completed: false, score: 0, correct: 0, wrong: 0, timeSpent: 0 },
+                3: { unlocked: false, completed: false, score: 0, correct: 0, wrong: 0, timeSpent: 0 }
+            },
+            exam: {
+                submitted: false,
+                pgAnswers: Array(10).fill(null),
+                essayAnswers: Array(7).fill(''),
+                pgScore: 0,
+                essayScore: 0,
+                totalScore: 0,
+                essayDetails: []
+            },
+            reflection: {
+                submitted: false,
+                understandingLevel: 'Sangat Paham',
+                hardestTopic: '',
+                gameBenefit: '',
+                experienceNote: ''
+            }
+        };
+
+        let appState = loadState();
+        let levelRuntime = null; // State sementara saat bermain level aktif
+        let levelTimerInterval = null;
+
+        function loadState() {
+            try {
+                const saved = sessionStorage.getItem('mission_probability_state');
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    return { ...DEFAULT_STATE, ...parsed };
+                }
+            } catch (e) {
+                console.warn('Gagal memuat sessionStorage:', e);
+            }
+            return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        }
+
+        function saveState() {
+            try {
+                sessionStorage.setItem('mission_probability_state', JSON.stringify(appState));
+            } catch (e) {
+                console.warn('Gagal menyimpan sessionStorage:', e);
+            }
+            updateHeaderInfo();
+        }
+
+        function updateHeaderInfo() {
+            const header = document.getElementById('app-header');
+            if (appState.currentView === 'intro') {
+                header.classList.add('hidden');
+            } else {
+                header.classList.remove('hidden');
+                document.getElementById('header-player-name').textContent = appState.playerName;
+                const totalMissionPoints = 
+                    appState.levels[1].score + 
+                    appState.levels[2].score + 
+                    appState.levels[3].score + 
+                    (appState.exam.submitted ? appState.exam.totalScore : 0);
+                document.getElementById('header-total-score').textContent = `${totalMissionPoints} XP`;
+            }
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const styles = {
+                info: 'bg-space-800 border-cyber-blue text-white',
+                success: 'bg-emerald-950/95 border-cyber-emerald text-emerald-200',
+                warning: 'bg-amber-950/95 border-cyber-gold text-amber-200',
+                error: 'bg-rose-950/95 border-cyber-rose text-rose-200'
+            };
+            const icons = { info: 'ℹ️', success: '✅', warning: '⚠️', error: '❌' };
+            
+            toast.className = `pointer-events-auto glass-card border-l-4 ${styles[type] || styles.info} px-4 py-3 rounded-xl shadow-2xl text-sm flex items-start gap-2.5 animate-fade-in`;
+            toast.innerHTML = `<span class="text-base">${icons[type] || 'ℹ️'}</span><span>${message}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(12px)';
+                toast.style.transition = 'all 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3400);
+        }
+
+        function renderMath() {
+            if (window.renderMathInElement) {
+                renderMathInElement(document.getElementById('app-main'), {
+                    delimiters: [
+                        { left: '$$', right: '$$', display: true },
+                        { left: '$', right: '$', display: false }
+                    ],
+                    throwOnError: false
+                });
+            }
+        }
+
+        function navigateTo(view, param = null) {
+            // Hentikan timer level jika berpindah halaman
+            if (levelTimerInterval) {
+                clearInterval(levelTimerInterval);
+                levelTimerInterval = null;
+            }
+
+            if (view === 'level' && param) {
+                if (!appState.levels[param].unlocked) {
+                    showToast(`Selesaikan Sektor ${param - 1} dengan skor minimal 60 terlebih dahulu!`, 'warning');
+                    return;
+                }
+                appState.activeLevelNum = param;
+                initLevelRuntime(param);
+            }
+
+            if (view === 'exam') {
+                if (!appState.levels[3].completed) {
+                    showToast('Selesaikan Sektor 1, 2, dan 3 terlebih dahulu untuk membuka Ujian Akhir!', 'warning');
+                    return;
+                }
+            }
+
+            if (view === 'materi' && param) {
+                appState.activeMateriId = param;
+            }
+
+            appState.currentView = view;
+            saveState();
+            renderApp();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* ============================================================================
+           3. LOGIKA PENILAIAN OTOMATIS ESSAY (LANGKAH + HASIL AKHIR)
+           ============================================================================ */
+
+        function gradeSingleEssay(questionObj, rawAnswer) {
+            const text = (rawAnswer || '').trim();
+            const maxPts = questionObj.maxPoints;
+
+            if (!text) {
+                return {
+                    score: 0,
+                    stepScore: 0,
+                    finalScore: 0,
+                    maxPoints: maxPts,
+                    feedback: 'Jawaban kosong. Tidak ada langkah maupun hasil akhir yang terdeteksi.'
+                };
+            }
+
+            // Pembagian proporsi nilai: ~60% Langkah Pengerjaan, ~40% Ketepatan Jawaban Akhir
+            const maxStepPts = Math.ceil(maxPts * 0.6); // 4 poin (untuk max 7) atau 5 poin (untuk max 8)
+            const maxFinalPts = maxPts - maxStepPts;    // 3 poin
+
+            const normalizedText = text.toLowerCase().replace(/\s+/g, ' ');
+            const compactText = text.toLowerCase().replace(/\s+/g, '');
+
+            // 1. Evaluasi Langkah Pengerjaan (deteksi kata kunci rumus/proses & struktur multi-langkah)
+            let matchedKeywords = 0;
+            questionObj.keywords.forEach(kw => {
+                const cleanKw = kw.toLowerCase().replace(/\s+/g, '');
+                if (compactText.includes(cleanKw)) {
+                    matchedKeywords++;
+                }
+            });
+
+            // Cek apakah siswa menulis proses perhitungan (mengandung tanda =, x, *, /, atau baris bertahap)
+            const hasProcessSymbols = /[=×*\/!]/.test(text) && text.length >= 12;
+            const keywordRatio = matchedKeywords / questionObj.keywords.length;
+
+            let stepScore = 0;
+            if (keywordRatio >= 0.65 && hasProcessSymbols) {
+                stepScore = maxStepPts;
+            } else if (keywordRatio >= 0.4 || (matchedKeywords >= 1 && hasProcessSymbols)) {
+                stepScore = Math.max(1, Math.round(maxStepPts * 0.65));
+            } else if (matchedKeywords >= 1 || text.length > 20) {
+                stepScore = 1;
+            }
+
+            // 2. Evaluasi Ketepatan Jawaban Akhir
+            let finalMatch = false;
+            for (const val of questionObj.expectedValues) {
+                const cleanVal = val.toLowerCase().replace(/\s+/g, '');
+                // Pastikan kecocokan angka/pecahan akurat (tidak tertukar bagian dari angka lain)
+                const escaped = cleanVal.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                const regex = new RegExp(`(^|[^0-9])${escaped}([^0-9]|$)`);
+                if (regex.test(compactText)) {
+                    finalMatch = true;
+                    break;
+                }
+            }
+
+            const finalScore = finalMatch ? maxFinalPts : 0;
+            const totalItemScore = Math.min(maxPts, stepScore + finalScore);
+
+            let feedback = '';
+            if (totalItemScore === maxPts) {
+                feedback = 'Sempurna! Langkah pengerjaan terstruktur dan jawaban akhir tepat.';
+            } else if (finalMatch && stepScore < maxStepPts) {
+                feedback = 'Jawaban akhir benar, namun rincian langkah pengerjaan/rumus perlu dilengkapi.';
+            } else if (!finalMatch && stepScore > 0) {
+                feedback = 'Langkah awal sudah mengarah benar, tetapi hasil akhir belum tepat.';
+            } else {
+                feedback = 'Langkah rumus dan hasil akhir belum sesuai dengan konsep yang diminta.';
+            }
+
+            return {
+                score: totalItemScore,
+                stepScore,
+                finalScore,
+                maxPoints: maxPts,
+                feedback
+            };
+        }
+
+        /* ============================================================================
+           4. RENDER HALAMAN-HALAMAN APLIKASI
+           ============================================================================ */
+
+        function renderApp() {
+            updateHeaderInfo();
+            const main = document.getElementById('app-main');
+
+            switch (appState.currentView) {
+                case 'intro':
+                    main.innerHTML = renderIntroView();
+                    break;
+                case 'menu':
+                    main.innerHTML = renderMenuView();
+                    break;
+                case 'materi':
+                    main.innerHTML = renderMateriView();
+                    break;
+                case 'level':
+                    main.innerHTML = renderLevelView();
+                    break;
+                case 'exam':
+                    main.innerHTML = renderExamView();
+                    break;
+                case 'result':
+                    main.innerHTML = renderResultView();
+                    break;
+                case 'reflection':
+                    main.innerHTML = renderReflectionView();
+                    break;
+                default:
+                    main.innerHTML = renderIntroView();
+            }
+
+            renderMath();
+        }
+
+        // --- 1. HALAMAN PEMBUKA ---
+        function renderIntroView() {
+            return `
+                <div class="min-h-[82vh] flex flex-col items-center justify-center text-center px-2 animate-fade-in">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyber-blue/15 border border-cyber-blue/30 text-cyber-cyan text-xs sm:text-sm font-semibold mb-6">
+                        <span class="w-2 h-2 rounded-full bg-cyber-cyan animate-ping"></span>
+                        EKSPEDISI MATEMATIKA SMA • INTERAKTIF
+                    </div>
+
+                    <!-- Ilustrasi SVG Tematik Peluang -->
+                    <div class="mb-6 animate-float">
+                        <div class="w-24 h-24 sm:w-28 sm:h-28 mx-auto rounded-3xl bg-gradient-to-br from-cyber-blue/30 to-cyber-cyan/20 border border-cyber-cyan/40 flex items-center justify-center shadow-2xl relative">
+                            <svg class="w-14 h-14 text-cyber-cyan" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <rect x="10" y="10" width="26" height="26" rx="6" class="fill-space-900/80"/>
+                                <circle cx="18" cy="18" r="2" fill="currentColor"/>
+                                <circle cx="28" cy="28" r="2" fill="currentColor"/>
+                                <circle cx="23" cy="23" r="2" fill="currentColor"/>
+                                <circle cx="42" cy="40" r="14" class="fill-cyber-gold/20 stroke-cyber-gold"/>
+                                <text x="42" y="45" text-anchor="middle" font-size="14" font-weight="bold" fill="#FFB703" stroke="none">P</text>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white max-w-4xl leading-tight mb-4">
+                        MISSION: <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyber-cyan via-cyber-blue to-cyber-gold">PROBABILITY</span>
+                    </h1>
+                    <h2 class="text-lg sm:text-2xl font-bold text-slate-300 mb-4">
+                        Petualangan Menaklukkan Dunia Peluang
+                    </h2>
+                    <p class="text-slate-400 max-w-2xl text-sm sm:text-base leading-relaxed mb-8">
+                        Selamat datang, Agen! Dunia Peluang membutuhkan kecerdasan analitismu untuk memecahkan kode <span class="text-slate-200 font-semibold">Ruang Sampel, Faktorial, Aturan Pengisian Tempat, Permutasi, Kombinasi,</span> dan <span class="text-slate-200 font-semibold">Peluang Kejadian</span>. Pelajari materinya, taklukkan 3 sektor misi, dan raih nilai sempurna di Ujian Akhir!
+                    </p>
+
+                    <div class="glass-card p-6 rounded-2xl w-full max-w-md border border-white/15">
+                        <label for="input-player-name" class="block text-left text-xs uppercase tracking-wider text-slate-400 font-semibold mb-2">
+                            Identitas Agen Misi
+                        </label>
+                        <input 
+                            type="text" 
+                            id="input-player-name" 
+                            value="${appState.playerName !== 'Agen Peluang' ? appState.playerName : ''}"
+                            placeholder="Masukkan nama lengkapmu..." 
+                            class="w-full px-4 py-3 rounded-xl bg-space-950/90 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-cyber-cyan mb-4 text-sm sm:text-base"
+                        />
+                        <button onclick="startMission()" class="w-full btn-primary py-3.5 px-6 rounded-xl font-bold text-white text-base sm:text-lg flex items-center justify-center gap-2 cursor-pointer">
+                            <span>🚀</span> Mulai Misi Sekarang
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function startMission() {
+            const input = document.getElementById('input-player-name');
+            const name = input ? input.value.trim() : '';
+            appState.playerName = name || 'Agen Peluang';
+            navigateTo('menu');
+            showToast(`Selamat bertugas, ${appState.playerName}!`, 'success');
+        }
+
+        // --- 2. HALAMAN MENU UTAMA ---
+        function renderMenuView() {
+            const l1 = appState.levels[1];
+            const l2 = appState.levels[2];
+            const l3 = appState.levels[3];
+            const completedLevels = [l1.completed, l2.completed, l3.completed].filter(Boolean).length;
+            const progressPercent = Math.round((completedLevels / 3) * 100);
+
+            return `
+                <div class="space-y-8 animate-fade-in">
+                    <!-- Banner Status Agen -->
+                    <div class="glass-card rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                            <div>
+                                <div class="text-xs font-bold uppercase tracking-wider text-cyber-cyan mb-1">Markas Komando Utama</div>
+                                <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-2">
+                                    Halo, <span class="text-cyber-gold">${appState.playerName}</span>!
+                                </h2>
+                                <p class="text-slate-300 text-sm sm:text-base max-w-xl">
+                                    Selesaikan seluruh sektor misi secara berurutan untuk membuka akses Ujian Akhir Dunia Peluang.
+                                </p>
+                            </div>
+                            <div class="bg-space-950/80 p-4 rounded-2xl border border-white/10 min-w-[220px]">
+                                <div class="flex justify-between text-xs text-slate-400 mb-1.5">
+                                    <span>Progres Penaklukan Misi</span>
+                                    <span class="font-mono font-bold text-cyber-cyan">${completedLevels}/3 Sektor</span>
+                                </div>
+                                <div class="w-full h-3 bg-space-800 rounded-full overflow-hidden mb-3">
+                                    <div class="h-full bg-gradient-to-r from-cyber-blue to-cyber-cyan transition-all duration-500" style="width: ${progressPercent}%"></div>
+                                </div>
+                                <div class="flex justify-between items-center text-xs">
+                                    <span class="text-slate-400">Status Ujian Akhir:</span>
+                                    <span class="font-bold ${l3.completed ? 'text-cyber-emerald' : 'text-amber-400'}">
+                                        ${appState.exam.submitted ? `Selesai (${appState.exam.totalScore}/100)` : (l3.completed ? 'Terbuka' : 'Terkunci')}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Grid Navigasi Utama -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Kartu Pusat Materi -->
+                        <div class="glass-card rounded-2xl p-6 border border-cyber-blue/30 hover:border-cyber-cyan/60 transition flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="w-12 h-12 rounded-2xl bg-cyber-blue/20 text-cyber-blue flex items-center justify-center text-2xl">📘</span>
+                                    <span class="px-3 py-1 rounded-full bg-cyber-blue/15 text-cyber-cyan text-xs font-semibold">6 Modul Lengkap</span>
+                                </div>
+                                <h3 class="text-xl font-bold text-white mb-2">Pusat Materi & Rumus</h3>
+                                <p class="text-slate-400 text-sm mb-6">
+                                    Pelajari konsep dasar, rumus cepat, contoh soal, dan pembahasan langkah demi langkah sebelum terjun ke arena permainan.
+                                </p>
+                            </div>
+                            <button onclick="navigateTo('materi')" class="w-full py-3 px-4 rounded-xl bg-space-800 hover:bg-cyber-blue hover:text-white text-cyber-cyan font-bold text-sm transition flex items-center justify-center gap-2 border border-cyber-blue/30 cursor-pointer">
+                                Buka Pusat Materi <span>→</span>
+                            </button>
+                        </div>
+
+                        <!-- Kartu Ujian Akhir -->
+                        <div class="glass-card rounded-2xl p-6 border ${l3.completed ? 'border-cyber-gold/40 hover:border-cyber-gold' : 'border-white/10 opacity-85'} transition flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="w-12 h-12 rounded-2xl bg-cyber-gold/20 text-cyber-gold flex items-center justify-center text-2xl">🎓</span>
+                                    <span class="px-3 py-1 rounded-full ${l3.completed ? 'bg-cyber-emerald/20 text-cyber-emerald' : 'bg-slate-800 text-slate-400'} text-xs font-semibold">
+                                        ${l3.completed ? '🔓 Siap Dikerjakan' : '🔒 Selesaikan Level 1-3'}
+                                    </span>
+                                </div>
+                                <h3 class="text-xl font-bold text-white mb-2">Ujian Akhir Agen Peluang</h3>
+                                <p class="text-slate-400 text-sm mb-6">
+                                    10 Soal Pilihan Ganda (50 Poin) + 7 Soal Essay Berbasis Langkah (50 Poin). Nilai akhir maksimal 100 dengan evaluasi pembahasan otomatis.
+                                </p>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="navigateTo('exam')" class="flex-1 py-3 px-4 rounded-xl ${l3.completed ? 'btn-gold font-extrabold' : 'bg-space-800 text-slate-500 cursor-not-allowed'} text-sm transition flex items-center justify-center gap-2">
+                                    ${appState.exam.submitted ? 'Lihat / Ulangi Ujian' : 'Mulai Ujian Akhir'} <span>→</span>
+                                </button>
+                                ${appState.exam.submitted ? `
+                                    <button onclick="navigateTo('result')" class="py-3 px-4 rounded-xl bg-cyber-emerald/20 text-cyber-emerald border border-cyber-emerald/40 font-bold text-sm hover:bg-cyber-emerald/30 transition cursor-pointer">
+                                        Hasil Nilai
+                                    </button>
+                                ` : ''}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Peta Permainan 3 Sektor (Level) -->
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg sm:text-xl font-extrabold text-white flex items-center gap-2">
+                                <span>🗺️</span> Peta Petualangan (3 Level Misi)
+                            </h3>
+                            <span class="text-xs text-slate-400">Syarat lulus tiap level: Skor ≥ 60</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                            ${GAME_LEVELS.map(lvl => {
+                                const st = appState.levels[lvl.level];
+                                const isLocked = !st.unlocked;
+                                return `
+                                    <div class="glass-card rounded-2xl p-5 border ${st.completed ? 'border-cyber-emerald/40' : (isLocked ? 'border-white/5 opacity-70' : 'border-cyber-cyan/40')} flex flex-col justify-between transition">
+                                        <div>
+                                            <div class="flex items-center justify-between mb-3">
+                                                <span class="text-2xl">${isLocked ? '🔒' : lvl.icon}</span>
+                                                <span class="text-xs font-mono px-2.5 py-1 rounded-lg ${st.completed ? 'bg-cyber-emerald/20 text-cyber-emerald' : (isLocked ? 'bg-space-900 text-slate-500' : 'bg-cyber-cyan/20 text-cyber-cyan')}">
+                                                    ${st.completed ? `Lulus • ${st.score} Poin` : (isLocked ? 'Terkunci' : 'Terbuka')}
+                                                </span>
+                                            </div>
+                                            <div class="text-xs font-bold text-cyber-gold uppercase tracking-wider mb-1">Level ${lvl.level}</div>
+                                            <h4 class="text-base font-bold text-white mb-1.5">${lvl.title}</h4>
+                                            <p class="text-xs text-slate-400 mb-4 leading-relaxed">${lvl.description}</p>
+                                        </div>
+
+                                        <div class="pt-3 border-t border-white/10 flex items-center justify-between">
+                                            <span class="text-xs text-slate-400">⏱️ ${Math.floor(lvl.timeLimit / 60)} Menit</span>
+                                            <button 
+                                                onclick="navigateTo('level', ${lvl.level})" 
+                                                class="px-4 py-2 rounded-xl text-xs font-bold transition ${isLocked ? 'bg-space-900 text-slate-500 cursor-not-allowed' : 'btn-primary text-white cursor-pointer'}">
+                                                ${st.completed ? 'Main Ulang' : (isLocked ? 'Terkunci' : 'Mainkan')}
+                                            </button>
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+
+                    <!-- Kartu Refleksi Pembelajaran -->
+                    <div class="glass-panel rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-cyber-purple/20 text-cyber-purple flex items-center justify-center text-2xl shrink-0">
+                                📝
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-base">Refleksi Pembelajaran & Sertifikat Misi</h4>
+                                <p class="text-xs text-slate-400">Bagikan pemahamanmu, kesulitan yang dihadapi, serta manfaat game ini dalam belajar peluang.</p>
+                            </div>
+                        </div>
+                        <button onclick="navigateTo('reflection')" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-cyber-purple/25 hover:bg-cyber-purple/40 text-purple-200 border border-cyber-purple/40 font-bold text-xs sm:text-sm transition shrink-0 cursor-pointer">
+                            ${appState.reflection.submitted ? 'Lihat Refleksi Saya' : 'Isi Refleksi'}
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- 3. HALAMAN MATERI PEMBELAJARAN ---
+        function renderMateriView() {
+            const activeItem = MATERI_DATA.find(m => m.id === appState.activeMateriId) || MATERI_DATA[0];
+            const activeIndex = MATERI_DATA.findIndex(m => m.id === activeItem.id);
+
+            return `
+                <div class="space-y-6 animate-fade-in">
+                    <div class="flex flex-wrap items-center justify-between gap-4">
+                        <div>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-white">📘 Pusat Materi Dunia Peluang</h2>
+                            <p class="text-sm text-slate-400">Pilih topik di bawah untuk mempelajari konsep, rumus, contoh soal, dan pembahasannya.</p>
+                        </div>
+                        <button onclick="navigateTo('level', 1)" class="btn-primary px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white cursor-pointer">
+                            Siap Bermain (Level 1) →
+                        </button>
+                    </div>
+
+                    <!-- Navigasi Tab Materi -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+                        ${MATERI_DATA.map(m => {
+                            const isActive = m.id === activeItem.id;
+                            return `
+                                <button 
+                                    onclick="navigateTo('materi', '${m.id}')" 
+                                    class="p-3 rounded-xl text-left transition border cursor-pointer ${isActive ? 'bg-cyber-blue/25 border-cyber-cyan text-white shadow-lg' : 'glass-card border-white/10 text-slate-300 hover:border-white/30'}">
+                                    <div class="text-xl mb-1">${m.icon}</div>
+                                    <div class="text-xs font-bold leading-snug line-clamp-2">${m.title}</div>
+                                </button>
+                            `;
+                        }).join('')}
+                    </div>
+
+                    <!-- Konten Materi Aktif -->
+                    <div class="glass-card rounded-3xl p-6 sm:p-8 border border-cyber-cyan/25">
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-6 border-b border-white/10">
+                            <div class="flex items-center gap-3">
+                                <span class="text-3xl">${activeItem.icon}</span>
+                                <div>
+                                    <span class="text-xs font-bold uppercase tracking-wider text-cyber-cyan">${activeItem.badge}</span>
+                                    <h3 class="text-xl sm:text-2xl font-extrabold text-white">${activeItem.title}</h3>
+                                </div>
+                            </div>
+                            <span class="text-xs font-mono text-slate-400">Modul ${activeIndex + 1} dari ${MATERI_DATA.length}</span>
+                        </div>
+
+                        ${activeItem.content}
+
+                        <!-- Tombol Navigasi Antar Materi -->
+                        <div class="mt-8 pt-5 border-t border-white/10 flex items-center justify-between gap-4">
+                            <button 
+                                onclick="navigateTo('materi', '${MATERI_DATA[Math.max(0, activeIndex - 1)].id}')"
+                                ${activeIndex === 0 ? 'disabled' : ''}
+                                class="px-4 py-2.5 rounded-xl bg-space-800 text-slate-200 text-xs sm:text-sm font-semibold disabled:opacity-40 hover:bg-space-700 transition cursor-pointer">
+                                ← Materi Sebelumnya
+                            </button>
+                            ${activeIndex < MATERI_DATA.length - 1 ? `
+                                <button 
+                                    onclick="navigateTo('materi', '${MATERI_DATA[activeIndex + 1].id}')"
+                                    class="btn-primary px-5 py-2.5 rounded-xl text-white text-xs sm:text-sm font-bold cursor-pointer">
+                                    Materi Selanjutnya →
+                                </button>
+                            ` : `
+                                <button 
+                                    onclick="navigateTo('level', 1)"
+                                    class="btn-gold px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold cursor-pointer">
+                                    Mulai Petualangan Level 1 🚀
+                                </button>
+                            `}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- 4. HALAMAN PERMAINAN (3 LEVEL INTERAKTIF) ---
+        function initLevelRuntime(levelNum) {
+            const levelConfig = GAME_LEVELS.find(l => l.level === levelNum);
+            levelRuntime = {
+                levelNum,
+                currentIndex: 0,
+                answers: Array(levelConfig.questions.length).fill(null), // menyimpan indeks pilihan user
+                timeLeft: levelConfig.timeLimit,
+                finished: false
+            };
+
+            if (levelTimerInterval) clearInterval(levelTimerInterval);
+            levelTimerInterval = setInterval(() => {
+                if (!levelRuntime || levelRuntime.finished) {
+                    clearInterval(levelTimerInterval);
+                    return;
+                }
+                levelRuntime.timeLeft--;
+                const timerEl = document.getElementById('level-timer-display');
+                if (timerEl) {
+                    const mins = String(Math.floor(levelRuntime.timeLeft / 60)).padStart(2, '0');
+                    const secs = String(levelRuntime.timeLeft % 60).padStart(2, '0');
+                    timerEl.textContent = `${mins}:${secs}`;
+                    if (levelRuntime.timeLeft <= 30) {
+                        timerEl.classList.add('text-cyber-rose', 'animate-pulse');
+                    }
+                }
+                if (levelRuntime.timeLeft <= 0) {
+                    clearInterval(levelTimerInterval);
+                    showToast('Waktu habis! Menyelesaikan misi level ini...', 'warning');
+                    finishLevelGame();
+                }
+            }, 1000);
+        }
+
+        function renderLevelView() {
+            const levelConfig = GAME_LEVELS.find(l => l.level === appState.activeLevelNum);
+            if (!levelRuntime || levelRuntime.levelNum !== levelConfig.level) {
+                initLevelRuntime(levelConfig.level);
+            }
+
+            // Jika level sudah selesai dimainkan pada sesi ini, tampilkan ringkasan hasil level
+            if (levelRuntime.finished) {
+                return renderLevelSummary(levelConfig);
+            }
+
+            const qIdx = levelRuntime.currentIndex;
+            const totalQ = levelConfig.questions.length;
+            const currentQ = levelConfig.questions[qIdx];
+            const userChoice = levelRuntime.answers[qIdx];
+            const isAnswered = userChoice !== null;
+
+            // Hitung statistik live
+            let correctCount = 0;
+            let wrongCount = 0;
+            levelRuntime.answers.forEach((ans, idx) => {
+                if (ans !== null) {
+                    if (ans === levelConfig.questions[idx].answer) correctCount++;
+                    else wrongCount++;
+                }
+            });
+            const currentScore = correctCount * 20;
+            const progressPct = Math.round(((qIdx + (isAnswered ? 1 : 0)) / totalQ) * 100);
+
+            const mins = String(Math.floor(levelRuntime.timeLeft / 60)).padStart(2, '0');
+            const secs = String(levelRuntime.timeLeft % 60).padStart(2, '0');
+
+            return `
+                <div class="max-w-3xl mx-auto space-y-6 animate-fade-in">
+                    <!-- Header Status Level -->
+                    <div class="glass-card rounded-2xl p-4 sm:p-5 border border-cyber-blue/30">
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                            <div>
+                                <span class="text-xs font-bold text-cyber-gold uppercase tracking-wider">Level ${levelConfig.level} • ${levelConfig.subtitle}</span>
+                                <h2 class="text-lg sm:text-xl font-extrabold text-white">${levelConfig.title}</h2>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="px-3 py-1.5 rounded-xl bg-space-950 border border-white/10 font-mono text-sm font-bold text-cyber-cyan flex items-center gap-1.5">
+                                    <span>⏱️</span> <span id="level-timer-display">${mins}:${secs}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Progress Bar & Statistik Benar/Salah/Skor -->
+                        <div class="space-y-2">
+                            <div class="flex flex-wrap justify-between text-xs gap-2">
+                                <span class="text-slate-300 font-semibold">Soal ${qIdx + 1} dari ${totalQ}</span>
+                                <div class="flex items-center gap-3 font-mono">
+                                    <span class="text-cyber-emerald">✅ Benar: ${correctCount}</span>
+                                    <span class="text-cyber-rose">❌ Salah: ${wrongCount}</span>
+                                    <span class="text-cyber-gold font-bold">Skor: ${currentScore}</span>
+                                </div>
+                            </div>
+                            <div class="w-full h-2.5 bg-space-950 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-cyber-blue to-cyber-cyan transition-all duration-300" style="width: ${progressPct}%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kartu Soal Interaktif -->
+                    <div class="glass-card rounded-3xl p-6 sm:p-8 border border-white/15">
+                        <div class="text-xs font-mono text-slate-400 mb-3">TANTANGAN #${qIdx + 1}</div>
+                        <div class="text-base sm:text-lg font-semibold text-white leading-relaxed mb-6">
+                            ${currentQ.q}
+                        </div>
+
+                        <!-- Pilihan Jawaban -->
+                        <div class="space-y-3">
+                            ${currentQ.options.map((opt, optIdx) => {
+                                const letters = ['A', 'B', 'C', 'D'];
+                                let btnClass = 'bg-space-900/90 border-white/10 hover:border-cyber-cyan text-slate-200';
+                                let badgeClass = 'bg-space-800 text-slate-300';
+
+                                if (isAnswered) {
+                                    if (optIdx === currentQ.answer) {
+                                        btnClass = 'bg-emerald-950/80 border-cyber-emerald text-emerald-100';
+                                        badgeClass = 'bg-cyber-emerald text-space-950 font-extrabold';
+                                    } else if (optIdx === userChoice && userChoice !== currentQ.answer) {
+                                        btnClass = 'bg-rose-950/80 border-cyber-rose text-rose-100';
+                                        badgeClass = 'bg-cyber-rose text-white font-extrabold';
+                                    } else {
+                                        btnClass = 'bg-space-950/50 border-white/5 text-slate-500 opacity-70';
+                                    }
+                                }
+
+                                return `
+                                    <button 
+                                        onclick="selectLevelOption(${optIdx})" 
+                                        ${isAnswered ? 'disabled' : ''}
+                                        class="w-full text-left p-4 rounded-2xl border transition flex items-center gap-3.5 ${btnClass} ${!isAnswered ? 'cursor-pointer' : 'cursor-default'}">
+                                        <span class="w-8 h-8 rounded-xl flex items-center justify-center text-xs font-mono shrink-0 ${badgeClass}">
+                                            ${letters[optIdx]}
+                                        </span>
+                                        <span class="text-sm sm:text-base">${opt}</span>
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+
+                        <!-- Feedback & Pembahasan Instan Setelah Menjawab -->
+                        ${isAnswered ? `
+                            <div class="mt-6 p-5 rounded-2xl border ${userChoice === currentQ.answer ? 'bg-emerald-950/40 border-cyber-emerald/50' : 'bg-rose-950/40 border-cyber-rose/50'} animate-fade-in">
+                                <div class="flex items-center gap-2 font-bold text-base mb-2 ${userChoice === currentQ.answer ? 'text-cyber-emerald' : 'text-cyber-rose'}">
+                                    <span>${userChoice === currentQ.answer ? '🎉 Tepat Sekali! (+20 Poin)' : '⚠️ Kurang Tepat!'}</span>
+                                </div>
+                                <div class="text-xs uppercase tracking-wider text-slate-400 font-bold mb-1">Pembahasan:</div>
+                                <p class="text-sm text-slate-200 leading-relaxed">${currentQ.explanation}</p>
+                            </div>
+                        ` : ''}
+
+                        <!-- Tombol Kembali & Lanjut -->
+                        <div class="mt-8 pt-5 border-t border-white/10 flex items-center justify-between gap-3">
+                            <button 
+                                onclick="prevLevelQuestion()" 
+                                ${qIdx === 0 ? 'disabled' : ''}
+                                class="px-4 py-2.5 rounded-xl bg-space-800 text-slate-300 text-xs sm:text-sm font-semibold disabled:opacity-40 hover:bg-space-700 transition cursor-pointer">
+                                ← Sebelumnya
+                            </button>
+
+                            ${qIdx < totalQ - 1 ? `
+                                <button 
+                                    onclick="nextLevelQuestion()" 
+                                    ${!isAnswered ? 'disabled' : ''}
+                                    class="btn-primary px-6 py-2.5 rounded-xl text-white text-xs sm:text-sm font-bold disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+                                    Soal Berikutnya →
+                                </button>
+                            ` : `
+                                <button 
+                                    onclick="finishLevelGame()" 
+                                    ${!isAnswered ? 'disabled' : ''}
+                                    class="btn-gold px-6 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+                                    Selesaikan Sektor ${levelConfig.level} 🏁
+                                </button>
+                            `}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectLevelOption(optIdx) {
+            if (!levelRuntime || levelRuntime.answers[levelRuntime.currentIndex] !== null) return;
+            const levelConfig = GAME_LEVELS.find(l => l.level === levelRuntime.levelNum);
+            const currentQ = levelConfig.questions[levelRuntime.currentIndex];
+
+            levelRuntime.answers[levelRuntime.currentIndex] = optIdx;
+            if (optIdx === currentQ.answer) {
+                showToast('Jawaban Benar! +20 Poin Misi', 'success');
+            } else {
+                showToast('Jawaban belum tepat. Perhatikan pembahasannya!', 'error');
+            }
+            renderApp();
+        }
+
+        function prevLevelQuestion() {
+            if (levelRuntime && levelRuntime.currentIndex > 0) {
+                levelRuntime.currentIndex--;
+                renderApp();
+            }
+        }
+
+        function nextLevelQuestion() {
+            const levelConfig = GAME_LEVELS.find(l => l.level === levelRuntime.levelNum);
+            if (levelRuntime && levelRuntime.currentIndex < levelConfig.questions.length - 1) {
+                levelRuntime.currentIndex++;
+                renderApp();
+            }
+        }
+
+        function finishLevelGame() {
+            if (!levelRuntime) return;
+            if (levelTimerInterval) clearInterval(levelTimerInterval);
+
+            const levelConfig = GAME_LEVELS.find(l => l.level === levelRuntime.levelNum);
+            let correct = 0;
+            let wrong = 0;
+            levelRuntime.answers.forEach((ans, idx) => {
+                if (ans === levelConfig.questions[idx].answer) correct++;
+                else wrong++;
+            });
+
+            const score = correct * 20;
+            const passed = score >= levelConfig.passingScore;
+            const timeSpent = levelConfig.timeLimit - levelRuntime.timeLeft;
+
+            levelRuntime.finished = true;
+
+            // Simpan progres level jika skor lebih tinggi atau baru pertama kali
+            const prev = appState.levels[levelConfig.level];
+            if (score >= prev.score) {
+                appState.levels[levelConfig.level] = {
+                    unlocked: true,
+                    completed: passed ? true : prev.completed,
+                    score,
+                    correct,
+                    wrong,
+                    timeSpent
+                };
+            }
+
+            // Buka level berikutnya jika lulus
+            if (passed && levelConfig.level < 3) {
+                appState.levels[levelConfig.level + 1].unlocked = true;
+            }
+
+            saveState();
+            renderApp();
+        }
+
+        function renderLevelSummary(levelConfig) {
+            let correct = 0;
+            levelRuntime.answers.forEach((ans, idx) => {
+                if (ans === levelConfig.questions[idx].answer) correct++;
+            });
+            const score = correct * 20;
+            const passed = score >= levelConfig.passingScore;
+
+            return `
+                <div class="max-w-2xl mx-auto glass-card rounded-3xl p-8 text-center border ${passed ? 'border-cyber-emerald/50' : 'border-cyber-rose/50'} animate-fade-in">
+                    <div class="text-5xl mb-4">${passed ? '🏆' : '🔄'}</div>
+                    <div class="text-xs font-bold uppercase tracking-wider ${passed ? 'text-cyber-emerald' : 'text-cyber-rose'} mb-1">
+                        ${passed ? 'Misi Sektor Berhasil Ditaklukkan!' : 'Misi Belum Memenuhi Syarat Lulus'}
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-2">${levelConfig.title}</h2>
+                    <p class="text-sm text-slate-400 mb-6">
+                        ${passed 
+                            ? (levelConfig.level < 3 ? `Sektor ${levelConfig.level + 1} kini telah terbuka dan siap dijelajahi!` : 'Seluruh sektor telah ditaklukkan! Ujian Akhir kini terbuka!')
+                            : `Kamu membutuhkan skor minimal ${levelConfig.passingScore} poin (3 jawaban benar) untuk membuka tahap berikutnya.`}
+                    </p>
+
+                    <div class="grid grid-cols-3 gap-3 bg-space-950/80 p-4 rounded-2xl border border-white/10 mb-8">
+                        <div>
+                            <div class="text-xs text-slate-400">Skor Level</div>
+                            <div class="text-2xl font-mono font-extrabold text-cyber-gold">${score}</div>
+                        </div>
+                        <div>
+                            <div class="text-xs text-slate-400">Benar</div>
+                            <div class="text-2xl font-mono font-extrabold text-cyber-emerald">${correct}</div>
+                        </div>
+                        <div>
+                            <div class="text-xs text-slate-400">Salah</div>
+                            <div class="text-2xl font-mono font-extrabold text-cyber-rose">${levelConfig.questions.length - correct}</div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-center gap-3">
+                        <button onclick="navigateTo('level', ${levelConfig.level})" class="px-5 py-3 rounded-xl bg-space-800 hover:bg-space-700 text-white font-bold text-sm transition cursor-pointer">
+                            🔄 Ulangi Level ${levelConfig.level}
+                        </button>
+                        ${passed && levelConfig.level < 3 ? `
+                            <button onclick="navigateTo('level', ${levelConfig.level + 1})" class="btn-primary px-6 py-3 rounded-xl text-white font-bold text-sm cursor-pointer">
+                                Lanjut ke Level ${levelConfig.level + 1} →
+                            </button>
+                        ` : ''}
+                        ${passed && levelConfig.level === 3 ? `
+                            <button onclick="navigateTo('exam')" class="btn-gold px-6 py-3 rounded-xl font-extrabold text-sm cursor-pointer">
+                                Masuk Ujian Akhir 🎓
+                            </button>
+                        ` : ''}
+                        <button onclick="navigateTo('menu')" class="px-5 py-3 rounded-xl border border-white/15 text-slate-300 hover:text-white text-sm font-semibold transition cursor-pointer">
+                            Menu Utama
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- 5. HALAMAN UJIAN AKHIR (10 PG + 7 ESSAY) ---
+        function renderExamView() {
+            const pgAnsweredCount = appState.exam.pgAnswers.filter(a => a !== null).length;
+            const essayAnsweredCount = appState.exam.essayAnswers.filter(a => a.trim().length > 0).length;
+
+            return `
+                <div class="max-w-4xl mx-auto space-y-8 animate-fade-in">
+                    <!-- Header Ujian -->
+                    <div class="glass-card rounded-3xl p-6 sm:p-8 border border-cyber-gold/40">
+                        <div class="flex flex-wrap items-center justify-between gap-4">
+                            <div>
+                                <span class="px-3 py-1 rounded-full bg-cyber-gold/20 text-cyber-gold text-xs font-bold">EVALUASI AKHIR MISI</span>
+                                <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-2">🎓 Ujian Akhir Dunia Peluang</h2>
+                                <p class="text-sm text-slate-300 mt-1">
+                                    Terdiri dari <strong>10 Soal Pilihan Ganda (50 Poin)</strong> dan <strong>7 Soal Essay (50 Poin)</strong>. Total nilai maksimal <strong>100 Poin</strong>.
+                                </p>
+                            </div>
+                            <div class="bg-space-950/90 p-4 rounded-2xl border border-white/10 text-xs space-y-1.5 min-w-[200px]">
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">Terjawab PG:</span>
+                                    <span class="font-mono font-bold text-cyber-cyan">${pgAnsweredCount}/10</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">Terjawab Essay:</span>
+                                    <span class="font-mono font-bold text-cyber-gold">${essayAnsweredCount}/7</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BAGIAN A: 10 SOAL PILIHAN GANDA -->
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xl font-extrabold text-cyber-cyan">Bagian A: Pilihan Ganda (Bobot 50 Poin)</h3>
+                            <span class="text-xs text-slate-400">5 Poin / Soal</span>
+                        </div>
+
+                        ${EXAM_PG.map((item, idx) => {
+                            const letters = ['A', 'B', 'C', 'D'];
+                            return `
+                                <div class="glass-card rounded-2xl p-5 sm:p-6 border border-white/10">
+                                    <div class="flex gap-3 mb-4">
+                                        <span class="w-7 h-7 rounded-lg bg-cyber-blue/20 text-cyber-cyan font-mono font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                                            ${idx + 1}
+                                        </span>
+                                        <div class="text-sm sm:text-base text-white font-medium leading-relaxed">
+                                            ${item.q}
+                                        </div>
+                                    </div>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pl-0 sm:pl-10">
+                                        ${item.options.map((opt, oIdx) => {
+                                            const selected = appState.exam.pgAnswers[idx] === oIdx;
+                                            return `
+                                                <button 
+                                                    type="button"
+                                                    onclick="setExamPgAnswer(${idx}, ${oIdx})"
+                                                    class="text-left p-3 rounded-xl border text-sm transition flex items-center gap-3 cursor-pointer ${selected ? 'bg-cyber-blue/30 border-cyber-cyan text-white font-semibold' : 'bg-space-900/80 border-white/10 text-slate-300 hover:border-white/30'}">
+                                                    <span class="w-6 h-6 rounded-md flex items-center justify-center text-xs font-mono ${selected ? 'bg-cyber-cyan text-space-950 font-bold' : 'bg-space-800 text-slate-400'}">
+                                                        ${letters[oIdx]}
+                                                    </span>
+                                                    <span>${opt}</span>
+                                                </button>
+                                            `;
+                                        }).join('')}
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+
+                    <!-- BAGIAN B: 7 SOAL ESSAY -->
+                    <div class="space-y-4 pt-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="text-xl font-extrabold text-cyber-gold">Bagian B: Uraian / Essay (Bobot 50 Poin)</h3>
+                            <span class="text-xs text-slate-400">Dinilai berdasarkan langkah rumus & ketepatan hasil akhir</span>
+                        </div>
+
+                        <div class="bg-amber-950/30 border border-cyber-gold/30 rounded-2xl p-4 text-xs sm:text-sm text-amber-200">
+                            💡 <strong>Tips Penilaian Essay:</strong> Tuliskan rumus atau langkah perkalian/kombinasi/permutasi secara runtut sebelum menuliskan hasil akhir agar memperoleh poin langkah yang maksimal!
+                        </div>
+
+                        ${EXAM_ESSAY.map((item, idx) => `
+                            <div class="glass-card rounded-2xl p-5 sm:p-6 border border-white/10">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-xs font-bold uppercase tracking-wider text-cyber-gold">Soal Essay #${idx + 1} • ${item.topic}</span>
+                                    <span class="text-xs font-mono text-slate-400">Maks: ${item.maxPoints} Poin</span>
+                                </div>
+                                <p class="text-sm sm:text-base text-white font-medium leading-relaxed mb-4">
+                                    ${item.q}
+                                </p>
+                                <textarea 
+                                    rows="3"
+                                    oninput="setExamEssayAnswer(${idx}, this.value)"
+                                    placeholder="Tuliskan langkah pengerjaan dan jawaban akhir di sini..."
+                                    class="w-full p-3.5 rounded-xl bg-space-950/90 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyber-gold font-mono">${appState.exam.essayAnswers[idx]}</textarea>
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    <!-- Tombol Submit Ujian -->
+                    <div class="glass-panel rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div class="text-xs sm:text-sm text-slate-300">
+                            Pastikan seluruh soal Pilihan Ganda dan Essay sudah terisi sebelum mengirimkan jawaban.
+                        </div>
+                        <button onclick="submitFinalExam()" class="w-full sm:w-auto btn-gold px-8 py-3.5 rounded-xl font-extrabold text-sm sm:text-base cursor-pointer shrink-0">
+                            Kumpulkan & Lihat Nilai Akhir 🚀
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function setExamPgAnswer(qIdx, optIdx) {
+            appState.exam.pgAnswers[qIdx] = optIdx;
+            saveState();
+            renderApp();
+        }
+
+        function setExamEssayAnswer(qIdx, value) {
+            appState.exam.essayAnswers[qIdx] = value;
+            saveState();
+        }
+
+        function submitFinalExam() {
+            // Hitung nilai PG (10 soal x 5 poin = 50 poin)
+            let pgCorrect = 0;
+            EXAM_PG.forEach((item, idx) => {
+                if (appState.exam.pgAnswers[idx] === item.answer) {
+                    pgCorrect++;
+                }
+            });
+            const pgScore = pgCorrect * 5;
+
+            // Hitung nilai Essay (7 soal = total 50 poin)
+            let essayScore = 0;
+            const essayDetails = EXAM_ESSAY.map((item, idx) => {
+                const graded = gradeSingleEssay(item, appState.exam.essayAnswers[idx]);
+                essayScore += graded.score;
+                return graded;
+            });
+
+            const totalScore = Math.min(100, pgScore + essayScore);
+
+            appState.exam = {
+                ...appState.exam,
+                submitted: true,
+                pgScore,
+                essayScore,
+                totalScore,
+                essayDetails
+            };
+
+            saveState();
+            showToast('Ujian Akhir berhasil dinilai!', 'success');
+            navigateTo('result');
+        }
+
+        // --- 6. HALAMAN HASIL NILAI AKHIR ---
+        function renderResultView() {
+            if (!appState.exam.submitted) {
+                return `
+                    <div class="glass-card rounded-3xl p-8 text-center max-w-lg mx-auto">
+                        <p class="text-slate-300 mb-4">Kamu belum mengumpulkan Ujian Akhir.</p>
+                        <button onclick="navigateTo('exam')" class="btn-gold px-6 py-3 rounded-xl font-bold text-sm">Ke Halaman Ujian</button>
+                    </div>
+                `;
+            }
+
+            const { pgScore, essayScore, totalScore, pgAnswers, essayAnswers, essayDetails } = appState.exam;
+            const pgCorrectCount = pgScore / 5;
+
+            let predicate = 'Agen Pemula';
+            let predicateColor = 'text-amber-400';
+            if (totalScore >= 90) {
+                predicate = 'Grandmaster Probabilitas 🏆';
+                predicateColor = 'text-cyber-cyan';
+            } else if (totalScore >= 75) {
+                predicate = 'Komandan Analitik Peluang 🎖️';
+                predicateColor = 'text-cyber-emerald';
+            } else if (totalScore >= 60) {
+                predicate = 'Navigator Peluang Handal ⭐';
+                predicateColor = 'text-cyber-gold';
+            }
+
+            return `
+                <div class="max-w-4xl mx-auto space-y-8 animate-fade-in">
+                    <!-- Kartu Skor Utama -->
+                    <div class="glass-card rounded-3xl p-6 sm:p-10 text-center border border-cyber-cyan/40 relative overflow-hidden">
+                        <div class="text-xs font-bold uppercase tracking-widest text-cyber-cyan mb-2">Laporan Hasil Evaluasi Akhir</div>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-1">${appState.playerName}</h2>
+                        <div class="text-sm sm:text-base font-bold ${predicateColor} mb-6">${predicate}</div>
+
+                        <div class="w-36 h-36 mx-auto rounded-full bg-space-950 border-4 border-cyber-gold flex flex-col items-center justify-center shadow-2xl mb-6">
+                            <span class="text-xs text-slate-400 uppercase">Nilai Akhir</span>
+                            <span class="text-4xl sm:text-5xl font-mono font-extrabold text-white">${totalScore}</span>
+                            <span class="text-xs text-slate-500">/ 100</span>
+                        </div>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 max-w-xl mx-auto bg-space-950/80 p-4 rounded-2xl border border-white/10 mb-6">
+                            <div>
+                                <div class="text-xs text-slate-400">Pilihan Ganda</div>
+                                <div class="text-xl font-mono font-extrabold text-cyber-cyan">${pgScore} <span class="text-xs text-slate-500">/ 50</span></div>
+                                <div class="text-[11px] text-slate-400">${pgCorrectCount} dari 10 Benar</div>
+                            </div>
+                            <div>
+                                <div class="text-xs text-slate-400">Uraian / Essay</div>
+                                <div class="text-xl font-mono font-extrabold text-cyber-gold">${essayScore} <span class="text-xs text-slate-500">/ 50</span></div>
+                                <div class="text-[11px] text-slate-400">Langkah & Hasil</div>
+                            </div>
+                            <div class="col-span-2 sm:col-span-1 border-t sm:border-t-0 sm:border-l border-white/10 pt-2 sm:pt-0">
+                                <div class="text-xs text-slate-400">Status Kelulusan</div>
+                                <div class="text-lg font-extrabold ${totalScore >= 70 ? 'text-cyber-emerald' : 'text-amber-400'} mt-0.5">
+                                    ${totalScore >= 70 ? 'LULUS MISI' : 'PERLU PENGUATAN'}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-center gap-3 no-print">
+                            <button onclick="navigateTo('reflection')" class="btn-primary px-6 py-3 rounded-xl text-white font-bold text-sm cursor-pointer">
+                                Lanjut ke Refleksi Pembelajaran 📝
+                            </button>
+                            <button onclick="navigateTo('exam')" class="px-5 py-3 rounded-xl bg-space-800 hover:bg-space-700 text-slate-200 font-semibold text-sm transition cursor-pointer">
+                                🔄 Kerjakan Ulang Ujian
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Rincian Evaluasi Pilihan Ganda -->
+                    <div class="space-y-4">
+                        <h3 class="text-xl font-extrabold text-white">📋 Evaluasi & Pembahasan Pilihan Ganda</h3>
+                        ${EXAM_PG.map((item, idx) => {
+                            const userAns = pgAnswers[idx];
+                            const isCorrect = userAns === item.answer;
+                            const letters = ['A', 'B', 'C', 'D'];
+                            return `
+                                <div class="glass-card rounded-2xl p-5 border-l-4 ${isCorrect ? 'border-cyber-emerald' : 'border-cyber-rose'}">
+                                    <div class="flex items-start justify-between gap-3 mb-2">
+                                        <span class="font-bold text-sm text-white">Soal #${idx + 1}: ${item.q}</span>
+                                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold shrink-0 ${isCorrect ? 'bg-cyber-emerald/20 text-cyber-emerald' : 'bg-cyber-rose/20 text-cyber-rose'}">
+                                            ${isCorrect ? '+5 Poin' : '0 Poin'}
+                                        </span>
+                                    </div>
+                                    <div class="text-xs space-y-1 text-slate-300 mb-2">
+                                        <div>Jawabanmu: <strong class="${isCorrect ? 'text-cyber-emerald' : 'text-cyber-rose'}">${userAns !== null ? `${letters[userAns]}. ${item.options[userAns]}` : 'Tidak dijawab'}</strong></div>
+                                        <div>Kunci Jawaban: <strong class="text-cyber-cyan">${letters[item.answer]}. ${item.options[item.answer]}</strong></div>
+                                    </div>
+                                    <div class="text-xs bg-space-950/70 p-3 rounded-xl text-slate-300">
+                                        <strong class="text-cyber-gold">Pembahasan:</strong> ${item.explanation}
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+
+                    <!-- Rincian Evaluasi Essay -->
+                    <div class="space-y-4">
+                        <h3 class="text-xl font-extrabold text-white">✍️ Evaluasi & Kunci Pembahasan Essay</h3>
+                        ${EXAM_ESSAY.map((item, idx) => {
+                            const detail = essayDetails[idx] || { score: 0, stepScore: 0, finalScore: 0, maxPoints: item.maxPoints, feedback: '' };
+                            return `
+                                <div class="glass-card rounded-2xl p-5 border-l-4 ${detail.score >= item.maxPoints - 1 ? 'border-cyber-emerald' : (detail.score > 0 ? 'border-cyber-gold' : 'border-cyber-rose')}">
+                                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                        <span class="text-xs font-bold uppercase text-cyber-gold">Essay #${idx + 1} (${item.topic})</span>
+                                        <div class="flex items-center gap-2 text-xs font-mono">
+                                            <span class="px-2 py-0.5 rounded bg-space-900 text-slate-300">Langkah: ${detail.stepScore}</span>
+                                            <span class="px-2 py-0.5 rounded bg-space-900 text-slate-300">Hasil: ${detail.finalScore}</span>
+                                            <span class="px-2.5 py-0.5 rounded bg-cyber-cyan/20 text-cyber-cyan font-bold">Total: ${detail.score}/${item.maxPoints}</span>
+                                        </div>
+                                    </div>
+                                    <p class="text-sm text-white font-medium mb-3">${item.q}</p>
+                                    <div class="bg-space-950/90 p-3 rounded-xl border border-white/10 text-xs font-mono text-slate-300 mb-2 whitespace-pre-line">
+                                        <span class="text-slate-500 block mb-1">Jawabanmu:</span>${essayAnswers[idx] || '(Kosong)'}
+                                    </div>
+                                    <div class="text-xs text-amber-300 mb-2">Catatan Penilai: ${detail.feedback}</div>
+                                    <div class="bg-emerald-950/25 border border-cyber-emerald/25 p-3 rounded-xl text-xs text-slate-200 whitespace-pre-line">
+                                        <strong class="text-cyber-emerald block mb-1">Kunci Langkah & Pembahasan:</strong>${item.solution}
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- 7. HALAMAN REFLEKSI PEMBELAJARAN ---
+        function renderReflectionView() {
+            const ref = appState.reflection;
+
+            return `
+                <div class="max-w-3xl mx-auto space-y-6 animate-fade-in">
+                    <div class="glass-card rounded-3xl p-6 sm:p-8 border border-cyber-purple/40">
+                        <div class="text-xs font-bold uppercase tracking-wider text-cyber-purple mb-1">Logbook Akhir Ekspedisi</div>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-2">📝 Refleksi Pembelajaran</h2>
+                        <p class="text-sm text-slate-400 mb-6">
+                            Tuliskan refleksimu setelah menjelajahi materi dan tantangan di <strong>MISSION: PROBABILITY</strong>.
+                        </p>
+
+                        <form onsubmit="submitReflection(event)" class="space-y-5">
+                            <div>
+                                <label class="block text-sm font-bold text-white mb-2">
+                                    1. Bagaimana tingkat pemahamanmu terhadap materi Peluang & Kaidah Pencacahan setelah bermain?
+                                </label>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                    {['Sangat Paham', 'Cukup Paham', 'Masih Perlu Latihan'].map(level => \`
+                                        <label class="p-3 rounded-xl border cursor-pointer text-xs sm:text-sm font-semibold flex items-center gap-2 transition \${ref.understandingLevel === level ? 'bg-cyber-purple/30 border-cyber-purple text-white' : 'bg-space-900 border-white/10 text-slate-300'}">
+                                            <input type="radio" name="understanding" value="\${level}" \${ref.understandingLevel === level ? 'checked' : ''} onchange="appState.reflection.understandingLevel = this.value; renderApp();" class="accent-purple-500">
+                                            <span>\${level}</span>
+                                        </label>
+                                    \`).join('')}
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-bold text-white mb-2">
+                                    2. Bagian materi atau tantangan mana yang menurutmu paling sulit, dan mengapa?
+                                </label>
+                                <textarea 
+                                    id="ref-hardest" 
+                                    rows="2" 
+                                    required
+                                    placeholder="Contoh: Membedakan soal cerita permutasi dan kombinasi, atau syarat angka genap pada aturan pengisian tempat..."
+                                    class="w-full p-3.5 rounded-xl bg-space-950/90 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyber-purple">${ref.hardestTopic}</textarea>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-bold text-white mb-2">
+                                    3. Apa manfaat game edukasi ini dalam membantumu memahami konsep peluang matematika?
+                                </label>
+                                <textarea 
+                                    id="ref-benefit" 
+                                    rows="2" 
+                                    required
+                                    placeholder="Contoh: Pembahasan langsung setelah menjawab membuat saya langsung tahu letak kesalahan rumus..."
+                                    class="w-full p-3.5 rounded-xl bg-space-950/90 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyber-purple">${ref.gameBenefit}</textarea>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-bold text-white mb-2">
+                                    4. Bagaimana pengalaman belajarmu selama menjalankan misi di game ini?
+                                </label>
+                                <textarea 
+                                    id="ref-experience" 
+                                    rows="2" 
+                                    required
+                                    placeholder="Ceritakan kesan dan pengalamanmu selama bermain..."
+                                    class="w-full p-3.5 rounded-xl bg-space-950/90 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyber-purple">${ref.experienceNote}</textarea>
+                            </div>
+
+                            <div class="pt-2 flex flex-wrap items-center justify-between gap-3 no-print">
+                                <button type="button" onclick="navigateTo('menu')" class="px-5 py-3 rounded-xl bg-space-800 text-slate-300 text-sm font-semibold hover:bg-space-700 transition cursor-pointer">
+                                    ← Kembali ke Menu
+                                </button>
+                                <button type="submit" class="btn-primary px-6 py-3 rounded-xl text-white font-bold text-sm cursor-pointer">
+                                    Simpan Refleksi & Tampilkan Ringkasan ✅
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    ${ref.submitted ? `
+                        <div class="glass-card rounded-3xl p-6 sm:p-8 border border-cyber-emerald/50 animate-fade-in">
+                            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-white/10">
+                                <div>
+                                    <span class="text-xs font-bold uppercase text-cyber-emerald">Ringkasan Logbook Refleksi</span>
+                                    <h3 class="text-xl font-extrabold text-white">${appState.playerName}</h3>
+                                </div>
+                                <button onclick="window.print()" class="no-print px-4 py-2 rounded-xl bg-cyber-emerald/20 text-cyber-emerald border border-cyber-emerald/40 text-xs font-bold hover:bg-cyber-emerald/30 transition cursor-pointer">
+                                    🖨️ Cetak / Simpan PDF
+                                </button>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                                <div class="bg-space-950/70 p-4 rounded-2xl">
+                                    <div class="text-xs text-slate-400 mb-1">Tingkat Pemahaman:</div>
+                                    <div class="font-bold text-cyber-cyan">${ref.understandingLevel}</div>
+                                </div>
+                                <div class="bg-space-950/70 p-4 rounded-2xl">
+                                    <div class="text-xs text-slate-400 mb-1">Nilai Ujian Akhir:</div>
+                                    <div class="font-mono font-bold text-cyber-gold">${appState.exam.submitted ? `${appState.exam.totalScore} / 100` : 'Belum Ujian'}</div>
+                                </div>
+                                <div class="bg-space-950/70 p-4 rounded-2xl sm:col-span-2">
+                                    <div class="text-xs text-slate-400 mb-1">Tantangan / Kesulitan Belajar:</div>
+                                    <div class="text-slate-200">${ref.hardestTopic}</div>
+                                </div>
+                                <div class="bg-space-950/70 p-4 rounded-2xl sm:col-span-2">
+                                    <div class="text-xs text-slate-400 mb-1">Manfaat Game Edukasi:</div>
+                                    <div class="text-slate-200">${ref.gameBenefit}</div>
+                                </div>
+                                <div class="bg-space-950/70 p-4 rounded-2xl sm:col-span-2">
+                                    <div class="text-xs text-slate-400 mb-1">Pengalaman Belajar:</div>
+                                    <div class="text-slate-200">${ref.experienceNote}</div>
+                                </div>
+                            </div>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+        }
+
+        function submitReflection(e) {
+            e.preventDefault();
+            appState.reflection = {
+                ...appState.reflection,
+                submitted: true,
+                hardestTopic: document.getElementById('ref-hardest').value.trim(),
+                gameBenefit: document.getElementById('ref-benefit').value.trim(),
+                experienceNote: document.getElementById('ref-experience').value.trim()
+            };
+            saveState();
+            showToast('Refleksi pembelajaran berhasil disimpan!', 'success');
+            renderApp();
+        }
+
+        // Inisialisasi aplikasi saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', () => {
+            renderApp();
+        });
+    </script>
+</body>
+</html>
